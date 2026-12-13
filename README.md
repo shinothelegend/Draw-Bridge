@@ -9,6 +9,8 @@ Markets).
 
 **Live on devnet: https://draw-bridge-three.vercel.app**
 
+**Video (2 minutes): https://youtu.be/0FSVy1-OChs**
+
 ![Home: the vault's largest position, priced at the last price and if sold now](docs/screenshots/home.jpg)
 
 | | |
@@ -28,7 +30,7 @@ Captured from the live site on 13 December 2026 with `node scripts/screenshots.m
 | Devnet deployment | Five programs and one vault live on devnet |
 | Attestor and keeper | Run against the live API and devnet; hosted as routes that a scheduler calls |
 | Web app | [Live](https://draw-bridge-three.vercel.app) on devnet |
-| Video | Not yet available |
+| Video | [Watch on YouTube](https://youtu.be/0FSVy1-OChs) |
 
 ## How it works
 
