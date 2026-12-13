@@ -91,6 +91,12 @@ const vectors = {
       out: [f.shares, f.usdcE6, f.shortfallE6].map(s),
     };
   }),
+  shares: cases(() => {
+    const amount = rand(48);
+    const supply = upTo(7n) === 0n ? 0n : rand(48);
+    const nav = upTo(15n) === 0n ? 0n : rand(48);
+    return { args: [amount, supply, nav].map(s), out: s(m.sharesForDeposit(amount, supply, nav)) };
+  }),
   message: cases(() => {
     const bytes = () => Uint8Array.from({ length: 32 }, () => Number(upTo(255n)));
     const msg = {

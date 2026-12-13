@@ -114,6 +114,11 @@ export function deriveStatus(s: {
   return "Open";
 }
 
+/** The first deposit sets one share to one unit of USDC. */
+export function sharesForDeposit(amountE6: bigint, supply: bigint, navE6: bigint): bigint | null {
+  return supply === 0n ? amountE6 : mulDiv(amountE6, supply, navE6);
+}
+
 export interface Fill {
   shares: bigint;
   usdcE6: bigint;

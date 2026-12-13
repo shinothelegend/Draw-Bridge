@@ -71,6 +71,11 @@ fn matches_the_typescript_engine() {
         let want: Vec<u64> = v["out"].as_array().unwrap().iter().map(n).collect();
         assert_eq!(vec![f.shares, f.usdc_e6, f.shortfall_e6], want, "{v}");
     }
+    for v in group("shares") {
+        let a: Vec<u64> = v["args"].as_array().unwrap().iter().map(n).collect();
+        let want = (!v["out"].is_null()).then(|| n(&v["out"]));
+        assert_eq!(m::shares_for_deposit(a[0], a[1], a[2]), want, "{v}");
+    }
     for v in group("message") {
         let nums: Vec<u64> = v["nums"].as_array().unwrap().iter().map(n).collect();
         let s: Vec<u64> = v["small"].as_array().unwrap().iter().map(|x| x.as_u64().unwrap()).collect();

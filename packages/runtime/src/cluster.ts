@@ -22,11 +22,11 @@ export interface MintMapEntry {
 
 export function loadCluster(name = env("CLUSTER", "devnet")): ClusterConfig | null {
   const file = `config/cluster.${name}.json`;
-  return existsSync(join(repoRoot(), file)) ? readJson<ClusterConfig>(file) : null;
+  return existsSync(join(/*turbopackIgnore: true*/ repoRoot(), file)) ? readJson<ClusterConfig>(file) : null;
 }
 
 export function loadMintMap(): MintMapEntry[] {
-  return existsSync(join(repoRoot(), "config/mint_map.json"))
+  return existsSync(join(/*turbopackIgnore: true*/ repoRoot(), "config/mint_map.json"))
     ? readJson<MintMapEntry[]>("config/mint_map.json")
     : [];
 }

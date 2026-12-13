@@ -1,0 +1,146 @@
+import { readJson } from "@drawbridge/runtime";
+import type { Metadata } from "next";
+import depth from "@config/depth.json";
+import { Section } from "@/components/ui";
+import { pct } from "@/lib/format";
+
+export const metadata: Metadata = { title: "Methodology" };
+export const dynamic = "force-dynamic";
+
+const Formula = ({ children }: { children: string }) => (
+  <pre className="plate num scroll-x p-4 text-[0.8125rem] leading-relaxed">{children}</pre>
+);
+
+function vectorCount(): number | null {
+  try {
+    const file = readJson<Record<string, unknown>>("tests/golden/vectors.json");
+    return Object.values(file).reduce<number>((n, v) => n + (Array.isArray(v) ? v.length : 0), 0);
+  } catch {
+    return null;
+  }
+}
+
+export default function MethodologyPage() {
+  const vectors = vectorCount();
+  const i = depth.impactBps;
+  return (
+    <div className="max-w-3xl">
+      <h1 className="text-3xl">Methodology</h1>
+      <p className="mt-2 text-bone-2">
+        Every constant on this page is read from the file the attestors use. They are assumptions, not fitted results.
+      </p>
+
+      <Section title="Depth of one pool">
+        <Formula>{`depth = R × i / (1 − i)
+
+R  value of the other asset in the pool, never more than half of total reserves
+i  price impact tolerated: ${pct(i, 0)}`}</Formula>
+        <p className="mt-3 text-bone-2">
+          This is the constant-product result for how much can be sold before the price has moved by i. Reserves are used, not volume: volume can be manufactured and says nothing about what a sale would meet.
+        </p>
+      </Section>
+
+      <Section title="Depth of a token">
+        <Formula>{`exit depth = concentration factor × Σ pools ( depth × age factor × venue factor )`}</Formula>
+        <table className="table mt-4 text-[0.8125rem]">
+          <thead>
+            <tr>
+              <th scope="col">Constant</th>
+              <th scope="col" className="r">
+                Value
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {depth.ageHaircut.map((t) => (
+              <tr key={String(t.maxAgeHours)}>
+                <td>{t.maxAgeHours === null ? "Age factor, older pools" : `Age factor, pool younger than ${t.maxAgeHours} h`}</td>
+                <td className="num r">{pct(t.bps, 0)}</td>
+              </tr>
+            ))}
+            <tr>
+              <td>Venue factor for concentrated-liquidity venues ({depth.concentratedDexIds.join(", ")})</td>
+              <td className="num r">{pct(depth.concentratedHaircutBps, 0)}</td>
+            </tr>
+            <tr>
+              <td>
+                Concentration factor: full up to {pct(depth.concentrationHaircut.freeTop10Bps, 0)} held by the top ten, falling to its floor at{" "}
+                {pct(depth.concentrationHaircut.maxTop10Bps, 0)}
+              </td>
+              <td className="num r">{pct(depth.concentrationHaircut.floorBps, 0)}</td>
+            </tr>
+            <tr>
+              <td>Pairs counted: against USDC, USDT or SOL, with at least this much on the other side</td>
+              <td className="num r">${depth.minPoolQuoteUsd.toLocaleString("en-US")}</td>
+            </tr>
+            <tr>
+              <td>Pools read per token</td>
+              <td className="num r">{depth.maxPools}</td>
+            </tr>
+          </tbody>
+        </table>
+      </Section>
+
+      <Section title="What the vault does with it">
+        <Formula>{`cap           = min( max NAV share × NAV , k × exit depth )
+value at exit = spot × H / (H + spot),   H = depth × (1 − i) / i
+Exit-NAV      = USDC + Σ value at exit
+shares minted = deposit ÷ spot NAV per share
+epoch payout  = requested shares × Exit-NAV ÷ supply, limited to USDC above the floor`}</Formula>
+        <p className="mt-3 text-bone-2">
+          A lower depth applies at once. A higher one ramps in, so adding liquidity for a few minutes does not raise a cap. A snapshot past the vault’s age limit counts as no depth: the vault stops buying and settling, and may only reduce.
+        </p>
+      </Section>
+
+      <Section title="Same arithmetic in two places">
+        <p className="text-bone-2">
+          The browser and the attestors run the TypeScript engine; the programs run Rust.
+          {vectors !== null && (
+            <>
+              {" "}
+              The test suite checks that they agree exactly on <span className="num">{vectors.toLocaleString("en-US")}</span> generated cases.
+            </>
+          )}
+        </p>
+      </Section>
+
+      <Section title="Threats" id="threats">
+        <table className="table text-[0.8125rem] [&_td]:whitespace-normal">
+          <thead>
+            <tr>
+              <th scope="col">Attempt</th>
+              <th scope="col">Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ["Add liquidity briefly to raise a cap", "Increases ramp in; decreases are immediate."],
+              ["Replay an old snapshot", "Epochs must strictly increase and measurements expire."],
+              ["Sign two values for one measurement", "Anyone can submit both signatures and slash the stake."],
+              ["Manager trades through their own program", "The swap program is fixed and balances are re-read after every swap."],
+              ["Donate to move the share price", "Accounting is internal; unsolicited transfers are ignored."],
+              ["Loosen limits and act before depositors react", "Loosening waits for the timelock; tightening is instant."],
+              ["Force a sale on stale data", "Permissionless deleverage requires a fresh snapshot."],
+            ].map(([attempt, answer]) => (
+              <tr key={attempt}>
+                <td>{attempt}</td>
+                <td className="text-bone-2">{answer}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Section>
+
+      <Section title="Limits" id="limits">
+        <ul className="list-disc space-y-2 pl-5 text-bone-2">
+          <li>Depth is an estimate. It does not guarantee that a sale fills at that price.</li>
+          <li>Concentrated-liquidity pools are approximated by a flat factor, not by reading their ticks.</li>
+          <li>The team runs every attestor. A dishonest operator could sign false numbers; the evidence would show it for 24 hours.</li>
+          <li>Reserve history is not available, so past depth exists only from when the attestors began recording it.</li>
+          <li>On devnet, vaults trade test tokens in test pools that a keeper holds at the attested price.</li>
+          <li>The programs have not been audited.</li>
+        </ul>
+      </Section>
+    </div>
+  );
+}
