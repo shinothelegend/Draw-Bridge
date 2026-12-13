@@ -10,6 +10,9 @@ export interface DiscoveryConfig {
   volumeMinUsd: number;
   ageMinHours: number;
   maxPages: number;
+  fdvMaxUsd: number;
+  /** Tokens left out by hand; the Methodology page says which. */
+  excludeMints: string[];
 }
 
 export async function discover(
@@ -33,7 +36,7 @@ export async function discover(
       // Keep pairs with exactly one quote asset; the other side is the candidate.
       if (quotes.has(base) === quotes.has(quote)) continue;
       const mint = quotes.has(quote) ? base : quote;
-      if (!found.includes(mint) && found.length < cfg.size) found.push(mint);
+      if (!cfg.excludeMints.includes(mint) && !found.includes(mint) && found.length < cfg.size) found.push(mint);
     }
     if (!res.data.data.length) break;
   }

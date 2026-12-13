@@ -14,6 +14,13 @@ describe("store", () => {
     await store.close();
   });
 
+  it("returns plain objects, which server pages can hand to the browser", async () => {
+    const db = await openDb(":memory:");
+    const [row] = await db.all<{ n: number }>("SELECT 1 AS n");
+    expect(Object.getPrototypeOf(row)).toBe(Object.prototype);
+    await db.close();
+  });
+
   it("never caches longer than the evidence window", async () => {
     let clock = new Date("2026-01-01T00:00:00Z");
     const store = await openStore(await openDb(":memory:"), () => clock);

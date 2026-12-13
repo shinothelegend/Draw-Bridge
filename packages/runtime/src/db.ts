@@ -36,7 +36,8 @@ export async function openDb(url: string): Promise<Db> {
   db.exec("PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000");
   return {
     run: async (sql, params = []) => void db.prepare(sql).run(...params),
-    all: async <T>(sql: string, params: Param[] = []) => db.prepare(sql).all(...params) as T[],
+    // SQLite hands back objects with no prototype, which React will not pass to the browser.
+    all: async <T>(sql: string, params: Param[] = []) => db.prepare(sql).all(...params).map((row) => ({ ...row })) as T[],
     close: async () => db.close(),
   };
 }

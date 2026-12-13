@@ -12,9 +12,9 @@ Markets).
 | Part | State |
 |---|---|
 | Programs | Built and tested: LiteSVM tests and a local-validator end-to-end run |
-| Devnet deployment | Not yet deployed |
-| Attestor and keeper | Run against a local validator with test inputs; not yet run against the live API |
-| Web app | Builds and runs; shows empty states until attestations exist |
+| Devnet deployment | Five programs and one vault live on devnet |
+| Attestor and keeper | Run against the live API and devnet; not yet hosted to run continuously |
+| Web app | Runs locally on live readings; not yet hosted |
 | Live link, video, screenshots | Not yet available |
 
 ## How it works
@@ -52,15 +52,16 @@ Raw responses are kept at most 24 hours. Credit use is estimated in
 
 ## How Solana is used
 
-| Program | Address | Does |
-|---|---|---|
-| `drawbridge_registry` | `89bzk5ZSB6FGhJkGabYkT3ducVBf8UP1NvmdFBPDVM3` | Attestors, stake, equivocation slashing |
-| `drawbridge_oracle` | `4xG5f9abFd6rZfduT2qpk8kRsqybgVXhpfZ7mSZ6sLiM` | Ed25519 quorum, depth snapshots, ramp, staleness |
-| `drawbridge_vault` | `8XfAut45fxcKDTaX47r7rsCkHciaf3XGKgi1XAgpEwJi` | Caps, trades, deleverage, timelock, pause |
-| `drawbridge_exit_queue` | `5fBtWyYMWdK27QQMavsgh5iojEsAiqXsqyRCKaCaxEkj` | Epoch redemptions at Exit-NAV |
-| `devnet_cpmm` | `A8oqtFRXTcAdccDo4xS8SEYZerrVaXrRCjwJpFkwWasL` | Constant-product pool for devnet trading |
+| Program | Address | Does | Transaction |
+|---|---|---|---|
+| `drawbridge_registry` | [`89bzk5ZSB6FGhJkGabYkT3ducVBf8UP1NvmdFBPDVM3`](https://explorer.solana.com/address/89bzk5ZSB6FGhJkGabYkT3ducVBf8UP1NvmdFBPDVM3?cluster=devnet) | Attestors, stake, equivocation slashing | [deploy](https://explorer.solana.com/tx/4XYxopywzbVLLtvSESQe3HDsvpSytQjsiB7X9hjk1A5nNWPBzXV4hNtYr3HryRP9QZkvDbQNBh49U3aYSoSC4zAy?cluster=devnet) |
+| `drawbridge_oracle` | [`4xG5f9abFd6rZfduT2qpk8kRsqybgVXhpfZ7mSZ6sLiM`](https://explorer.solana.com/address/4xG5f9abFd6rZfduT2qpk8kRsqybgVXhpfZ7mSZ6sLiM?cluster=devnet) | Ed25519 quorum, depth snapshots, ramp, staleness | [deploy](https://explorer.solana.com/tx/3NF6YXVBAirKPks7e3NWjg4EW7MTQCCHzyJ3L2vkcTZ6PT3pkWvdF7W33m6cgjP5RucYL3dcgcyvjBwG8vSDaiqS?cluster=devnet) |
+| `drawbridge_vault` | [`8XfAut45fxcKDTaX47r7rsCkHciaf3XGKgi1XAgpEwJi`](https://explorer.solana.com/address/8XfAut45fxcKDTaX47r7rsCkHciaf3XGKgi1XAgpEwJi?cluster=devnet) | Caps, trades, deleverage, timelock, pause | [deploy](https://explorer.solana.com/tx/4cYtMrqFCDE8moH4YK9Fw8AsVTZNPLyyKmt2Y3BjfsKJRPmjeN4hbYyRWq27WyeexyMJX4dQVciwujj172hvHqAf?cluster=devnet) |
+| `drawbridge_exit_queue` | [`5fBtWyYMWdK27QQMavsgh5iojEsAiqXsqyRCKaCaxEkj`](https://explorer.solana.com/address/5fBtWyYMWdK27QQMavsgh5iojEsAiqXsqyRCKaCaxEkj?cluster=devnet) | Epoch redemptions at Exit-NAV | [deploy](https://explorer.solana.com/tx/2qKmSaKTYBgrM9FynHEmTjWYuWsU5ZasoZqK6v5GhRUexCwAxWoAhqYGCwUqeAVHZyf7rjjGVQe1buigAjWcMFMJ?cluster=devnet) |
+| `devnet_cpmm` | [`A8oqtFRXTcAdccDo4xS8SEYZerrVaXrRCjwJpFkwWasL`](https://explorer.solana.com/address/A8oqtFRXTcAdccDo4xS8SEYZerrVaXrRCjwJpFkwWasL?cluster=devnet) | Constant-product pool for devnet trading | [deploy](https://explorer.solana.com/tx/3sxrw2V1GLX4XVUqZ4xYqbDPQ9DGG89YX89FA5T4npA1LBpZ43DsWCAu2WczaT1TZMZCaSskivHwyB93zWpjyNRa?cluster=devnet) |
 
-These are the declared addresses; nothing is deployed yet, so there are no transaction links.
+All are on devnet. The vault is [`J7c9AJWS319MN87JSwU9ZqDTUeRCR3Vfy33MhYHWN9Pm`](https://explorer.solana.com/address/J7c9AJWS319MN87JSwU9ZqDTUeRCR3Vfy33MhYHWN9Pm?cluster=devnet), its oracle configuration
+[`BoNtT5yjcFr4GQdhJj5joUQ4qNJH3ANxcjQ1En4dY24M`](https://explorer.solana.com/address/BoNtT5yjcFr4GQdhJj5joUQ4qNJH3ANxcjQ1En4dY24M?cluster=devnet).
 The web app connects any Wallet Standard wallet for deposits and redemptions.
 
 ## Devnet disclosure

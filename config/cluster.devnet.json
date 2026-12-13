@@ -1,0 +1,14 @@
+{
+  "cluster": "devnet",
+  "rpcUrl": "https://api.devnet.solana.com",
+  "registry": "CqWvma9Ji6Hjb3jqyVNVrHyCuR8Rwfh16h51Z4kD2g4G",
+  "oracleConfig": "BoNtT5yjcFr4GQdhJj5joUQ4qNJH3ANxcjQ1En4dY24M",
+  "usdcMint": "H8xBPqwkdUjV9EhNz9TzE4Lihy8GfEbBktdn1C5Ajg24",
+  "vaults": [
+    {
+      "address": "J7c9AJWS319MN87JSwU9ZqDTUeRCR3Vfy33MhYHWN9Pm",
+      "name": "Gatehouse I",
+      "seed": "2"
+    }
+  ]
+}

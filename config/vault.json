@@ -1,6 +1,6 @@
 {
   "name": "Gatehouse I",
-  "seed": "1",
+  "seed": "2",
   "epochLenSlots": 750,
   "tokens": 4,
   "policy": {

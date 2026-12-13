@@ -99,6 +99,7 @@ export const endpoints = (cg: CoinGeckoClient) => ({
     reserveMaxUsd?: number;
     volumeMinUsd: number;
     ageMinHours: number;
+    fdvMaxUsd?: number;
     page?: number;
   }) =>
     cg.get("/onchain/pools/megafilter", poolList, {
@@ -107,6 +108,7 @@ export const endpoints = (cg: CoinGeckoClient) => ({
       reserve_in_usd_max: p.reserveMaxUsd,
       h24_volume_usd_min: p.volumeMinUsd,
       pool_created_hour_min: p.ageMinHours,
+      fdv_usd_max: p.fdvMaxUsd,
       sort: "h24_volume_usd_desc",
       include: "base_token,quote_token,dex",
       page: p.page ?? 1,

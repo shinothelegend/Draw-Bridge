@@ -1,0 +1,26 @@
+[
+  {
+    "mainnetMint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+    "devnetMint": "6sQv2Bp48JPujECERS4ZEGDGZh1bmwpHBPho9pchcRdG",
+    "symbol": "ANT",
+    "decimals": 6
+  },
+  {
+    "mainnetMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+    "devnetMint": "43WE46GAk8JYQ5KBucDTKHN69Wn1TV4pTXJb5GMSXmds",
+    "symbol": "Punch",
+    "decimals": 6
+  },
+  {
+    "mainnetMint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+    "devnetMint": "C8PueEnSR9dNrFW1YzujmQfwV9U5APEz46mJPPuFBzgU",
+    "symbol": "STONK",
+    "decimals": 9
+  },
+  {
+    "mainnetMint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+    "devnetMint": "7K5JtRbq3ED4eYXT5Gcn5aysFbG8VQppg69XMj4tsm9T",
+    "symbol": "JOB",
+    "decimals": 6
+  }
+]

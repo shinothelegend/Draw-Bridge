@@ -2,6 +2,7 @@ import { Accent } from "@/components/accent";
 import { readJson } from "@drawbridge/runtime";
 import type { Metadata } from "next";
 import depth from "@config/depth.json";
+import discovery from "@config/discovery.json";
 import { Section } from "@/components/ui";
 import { pct } from "@/lib/format";
 
@@ -110,6 +111,15 @@ i  price impact tolerated: ${pct(i, 0)}`}</Formula>
 
       </div>
       </div>
+
+      <Section title="Which tokens are read">
+        <p className="plate p-5 text-ink-2">
+          CoinGecko’s pool filter picks the busiest Solana tokens with a pool holding ${discovery.reserveMinUsd.toLocaleString("en-US")} to $
+          {discovery.reserveMaxUsd.toLocaleString("en-US")}, trading at least ${discovery.volumeMinUsd.toLocaleString("en-US")} a day, older than{" "}
+          {discovery.ageMinHours} hours and valued at no more than ${discovery.fdvMaxUsd.toLocaleString("en-US")}. Bridged bitcoin, ether, ZEC and HYPE are left out by hand: they are
+          not long-tail tokens.
+        </p>
+      </Section>
 
       <Section title="What the vault does with it">
         <div className="plate grid items-center gap-x-10 gap-y-3 p-5 *:min-w-0 lg:grid-cols-[auto_minmax(16rem,1fr)]">
