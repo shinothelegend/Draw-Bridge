@@ -1,0 +1,29 @@
+[package]
+name = "drawbridge_vault"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "drawbridge_vault"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build", "drawbridge_oracle/idl-build", "devnet_cpmm/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { version = "1.2.2", features = ["init-if-needed"] }
+anchor-spl = "1.2.2"
+drawbridge-math = { path = "../../crates/drawbridge-math" }
+drawbridge_oracle = { path = "../drawbridge_oracle", features = ["cpi"] }
+devnet_cpmm = { path = "../devnet_cpmm", features = ["cpi"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

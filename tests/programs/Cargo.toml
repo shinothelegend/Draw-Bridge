@@ -1,0 +1,25 @@
+[package]
+name = "drawbridge-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Instruction-level tests of the compiled programs (run `anchor build` first)"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+anchor-lang = "1.2.2"
+anchor-spl = "1.2.2"
+drawbridge-math = { path = "../../crates/drawbridge-math" }
+drawbridge_registry = { path = "../../programs/drawbridge_registry", features = ["no-entrypoint"] }
+drawbridge_oracle = { path = "../../programs/drawbridge_oracle", features = ["no-entrypoint"] }
+drawbridge_vault = { path = "../../programs/drawbridge_vault", features = ["no-entrypoint"] }
+drawbridge_exit_queue = { path = "../../programs/drawbridge_exit_queue", features = ["no-entrypoint"] }
+devnet_cpmm = { path = "../../programs/devnet_cpmm", features = ["no-entrypoint"] }
+litesvm = { version = "0.15.0", features = ["precompiles"] }
+solana-message = "4"
+solana-transaction = "4"
+solana-signer = "3"
+solana-keypair = "3"
+serde_json = "1"

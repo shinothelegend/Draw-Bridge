@@ -1,0 +1,29 @@
+[package]
+name = "drawbridge_oracle"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "drawbridge_oracle"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "drawbridge_registry/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { version = "1.2.2", features = ["init-if-needed"] }
+drawbridge-math = { path = "../../crates/drawbridge-math" }
+drawbridge_registry = { path = "../drawbridge_registry", features = ["cpi"] }
+solana-instructions-sysvar = "3"
+solana-sdk-ids = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

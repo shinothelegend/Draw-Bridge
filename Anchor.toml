@@ -1,0 +1,28 @@
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+drawbridge_registry = "89bzk5ZSB6FGhJkGabYkT3ducVBf8UP1NvmdFBPDVM3"
+drawbridge_oracle = "4xG5f9abFd6rZfduT2qpk8kRsqybgVXhpfZ7mSZ6sLiM"
+drawbridge_vault = "8XfAut45fxcKDTaX47r7rsCkHciaf3XGKgi1XAgpEwJi"
+drawbridge_exit_queue = "5fBtWyYMWdK27QQMavsgh5iojEsAiqXsqyRCKaCaxEkj"
+devnet_cpmm = "A8oqtFRXTcAdccDo4xS8SEYZerrVaXrRCjwJpFkwWasL"
+
+[programs.devnet]
+drawbridge_registry = "89bzk5ZSB6FGhJkGabYkT3ducVBf8UP1NvmdFBPDVM3"
+drawbridge_oracle = "4xG5f9abFd6rZfduT2qpk8kRsqybgVXhpfZ7mSZ6sLiM"
+drawbridge_vault = "8XfAut45fxcKDTaX47r7rsCkHciaf3XGKgi1XAgpEwJi"
+drawbridge_exit_queue = "5fBtWyYMWdK27QQMavsgh5iojEsAiqXsqyRCKaCaxEkj"
+devnet_cpmm = "A8oqtFRXTcAdccDo4xS8SEYZerrVaXrRCjwJpFkwWasL"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+secrets/
+*keypair*.json
+id.json
+evidence/
+node_modules/
+.next/
+dist/
+target/
+.anchor/
+test-ledger/
+*.log
+.DS_Store
+.agents/_src/
+
+# local only
+DRAWBRIDGE_BUILD_PROMPT.md
+CLAUDE.md
+outbox/
+.agents/
+.claude/

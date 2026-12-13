@@ -1,0 +1,12 @@
+[package]
+name = "drawbridge-math"
+version = "0.1.0"
+edition = "2021"
+description = "Pure, deterministic risk math shared by the Drawbridge programs"
+
+[lib]
+path = "src/lib.rs"
+
+[dev-dependencies]
+proptest = "1"
+serde_json = "1"

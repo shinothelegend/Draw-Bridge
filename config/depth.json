@@ -1,0 +1,21 @@
+{
+  "engineVersion": "1.0.0",
+  "impactBps": 200,
+  "ageHaircut": [
+    { "maxAgeHours": 24, "bps": 3000 },
+    { "maxAgeHours": 168, "bps": 6000 },
+    { "maxAgeHours": 720, "bps": 8500 },
+    { "maxAgeHours": null, "bps": 10000 }
+  ],
+  "concentratedDexIds": ["orca", "meteora", "raydium-clmm", "byreal", "pancakeswap-v3-solana"],
+  "concentratedHaircutBps": 5000,
+  "quoteMints": [
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+    "So11111111111111111111111111111111111111112"
+  ],
+  "concentrationHaircut": { "freeTop10Bps": 2000, "maxTop10Bps": 8000, "floorBps": 5000 },
+  "volatility": { "timeframe": "hour", "candles": 168, "periodsPerDay": 24 },
+  "minPoolQuoteUsd": 1000,
+  "maxPools": 20
+}
