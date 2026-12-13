@@ -1,25 +1,27 @@
-# Self-score, midpoint (2026-12-13)
+# Self-score, after deployment (2026-12-13)
 
-Judged with the `idea-judge` method against the listing's five criteria. The listing gives no
-weights, so they count equally. Scored on what runs today, not on the plan. A prior-art search was
-not done.
+Judged with the `idea-judge` method against the listing's five criteria, taken from the project brief
+(the listing page was not re-read today). No weights are given, so they count equally. Scored on what
+runs today. A prior-art search was not done.
 
-| Criterion | Score | Evidence | What costs points |
-|---|---|---|---|
-| Usefulness | 7 | A specific failure (a vault marked at a price it cannot sell at) with a program-level answer | No user or protocol has tried it |
-| CoinGecko data at work | 4 | Depth, price, concentration and volatility all come from it; nothing works without it | No live call has been made yet |
-| Execution | 4 | Tests and a local end-to-end run pass from the README | Nothing deployed; a judge sees empty screens |
-| Solana integration | 7 | Five programs, quorum verification by introspection, adversarial tests | Not on devnet; no transaction links |
-| Design and demo | 6 | One distinct concept, three widths checked | Only empty states seen; no video |
-| **Mean** | **5.6** | | |
+| Criterion | Before | Now | Evidence | What costs points |
+|---|---|---|---|---|
+| Usefulness | 7 | 7 | A specific failure (a vault marked at a price it cannot sell at) with a program-level answer | No user or protocol has tried it |
+| CoinGecko data at work | 4 | 8 | Live depth, price, concentration, volatility and watchlist; the browser recomputes a snapshot and matches the chain | Concentrated liquidity is a flat factor; little history recorded yet |
+| Execution | 4 | 6.5 | Live site, all pages load, CI passes, one vault on devnet | No deposit or redemption made on devnet; scheduled refresh not confirmed |
+| Solana integration | 7 | 7.5 | Five programs deployed, quorum verified by introspection, adversarial tests | Caps and the exit queue are proven only in tests, not shown on devnet |
+| Design and demo | 6 | 6 | One distinct concept, live readings on screen | No video; the mascot can cover figures while scrolling |
+| **Mean** | **5.6** | **7.0** | | |
 
-## Order of work
-1. Put the API key in `.env` and run the attestor against live data. Lifts CoinGecko and design.
-2. Deploy to devnet and bootstrap. Lifts execution and Solana.
-3. Host it, record the video, add screenshots with real readings.
+Below 7.5, so not yet a strong entry. In order of what would raise it:
 
-## Landing page, Lighthouse 13.8.0 (2026-12-13)
+1. A real deposit and redemption on devnet, with transaction links in the README. Execution and Solana.
+2. Confirm readings refresh on their own. Execution.
+3. The video. Design and demo.
+4. Show a limit actually biting (a position over its cap being sold down) with its transaction, if
+   the market produces one. Do not stage it.
 
-Local production build, headless Chrome, empty data state: performance 97, accessibility 100,
-best practices 96, SEO 100. The one console error found (no favicon) has since been fixed; the
-scores were not re-run after that. Repeat against the live deployment with real readings.
+## Lighthouse
+
+13.8.0 on a local production build with no data: performance 97, accessibility 100, best practices
+96, SEO 100. Not yet repeated against the live site.
