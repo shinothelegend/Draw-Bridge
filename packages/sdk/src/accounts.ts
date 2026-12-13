@@ -129,7 +129,7 @@ const capitalise = (key: string): string => key.charAt(0).toUpperCase() + key.sl
 function plain(value: unknown): unknown {
   if (value === null || typeof value !== "object") return value;
   if (BN.isBN(value)) return BigInt(value.toString());
-  if (value instanceof PublicKey || value instanceof Uint8Array) return value;
+  if ("toBase58" in value || value instanceof Uint8Array) return value;
   if (Array.isArray(value)) return value.map(plain);
   const entries = Object.entries(value);
   const [first] = entries;

@@ -4,12 +4,13 @@ import { PROGRAM_ID } from "./ids.js";
 
 type Seed = string | PublicKey | Uint8Array;
 
+// Keys are recognised by shape: a second copy of web3.js must not change the derived address.
 const bytes = (seed: Seed): Uint8Array =>
   typeof seed === "string"
     ? new TextEncoder().encode(seed)
-    : seed instanceof PublicKey
-      ? seed.toBytes()
-      : seed;
+    : seed instanceof Uint8Array
+      ? seed
+      : seed.toBytes();
 
 const find = (program: PublicKey, ...seeds: Seed[]): PublicKey =>
   PublicKey.findProgramAddressSync(seeds.map(bytes), program)[0];
