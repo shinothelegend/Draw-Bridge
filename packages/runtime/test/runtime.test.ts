@@ -1,7 +1,7 @@
 import { Keypair } from "@solana/web3.js";
 import { createPublicKey, verify } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { EVIDENCE_TTL_MS, openDb, openStore, signMessage } from "../src/index.js";
+import { EVIDENCE_TTL_MS, openDb, openStore, signMessage } from "../src/index";
 
 describe("store", () => {
   it("drops raw evidence after 24 hours", async () => {

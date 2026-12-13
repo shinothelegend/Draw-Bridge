@@ -18,7 +18,7 @@ import {
   getAccount,
 } from "@solana/spl-token";
 import { Connection, Keypair, PublicKey, type TransactionInstruction } from "@solana/web3.js";
-import { deleveragePlan, priceSync } from "./plan.js";
+import { deleveragePlan, priceSync } from "./plan";
 
 export interface Ctx {
   connection: Connection;

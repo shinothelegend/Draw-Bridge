@@ -23,9 +23,9 @@ import { Connection, PublicKey } from "@solana/web3.js";
 import { existsSync, readdirSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
-import { collect, refreshHoldersChart } from "./collect.js";
-import { discover, type DiscoveryConfig } from "./discover.js";
-import { publish, publisher, type Publisher } from "./publish.js";
+import { collect, refreshHoldersChart } from "./collect";
+import { discover, type DiscoveryConfig } from "./discover";
+import { publish, publisher, type Publisher } from "./publish";
 
 const SERVICE = "attestor";
 

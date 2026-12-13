@@ -18,7 +18,7 @@ import {
 import { builders } from "@drawbridge/sdk";
 import { Connection, PublicKey } from "@solana/web3.js";
 import { join } from "node:path";
-import { keepVault, type Ctx } from "./keep.js";
+import { keepVault, type Ctx } from "./keep";
 
 const SERVICE = "keeper";
 

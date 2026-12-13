@@ -4,9 +4,9 @@
  * data). The Rust test in crates/drawbridge-math must reproduce every output bit-for-bit.
  */
 import { writeFileSync } from "node:fs";
-import * as m from "../src/math.js";
-import { encodeMessage } from "../src/message.js";
-import { toHex } from "../src/hash.js";
+import * as m from "../src/math";
+import { encodeMessage } from "../src/message";
+import { toHex } from "../src/hash";
 
 let state = 0x9e3779b97f4a7c15n;
 const next = (): bigint => {

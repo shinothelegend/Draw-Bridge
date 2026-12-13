@@ -2,7 +2,7 @@
 import type { Endpoints, Fetched } from "@drawbridge/coingecko";
 import type { DepthConfig, Evidence } from "@drawbridge/core";
 import type { Store } from "@drawbridge/runtime";
-import { buildEvidence, type RawHolder } from "./evidence.js";
+import { buildEvidence, type RawHolder } from "./evidence";
 
 const HOLDERS_TTL_MS = 30 * 60_000;
 const CANDLES_TTL_MS = 30 * 60_000;

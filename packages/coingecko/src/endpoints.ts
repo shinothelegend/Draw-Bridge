@@ -3,7 +3,7 @@
  * Parameter names and shapes follow https://docs.coingecko.com/reference/<slug>.md
  */
 import { z } from "zod";
-import type { CoinGeckoClient } from "./client.js";
+import type { CoinGeckoClient } from "./client";
 
 const NETWORK = "solana";
 const text = z.union([z.string(), z.number()]).transform(String);

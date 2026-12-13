@@ -14,9 +14,9 @@ import {
   type TransactionInstruction,
 } from "@solana/web3.js";
 import BN from "bn.js";
-import type { Policy } from "./accounts.js";
-import { IDL, PROGRAM_ID } from "./ids.js";
-import { ata, pda } from "./pda.js";
+import type { Policy } from "./accounts";
+import { IDL, PROGRAM_ID } from "./ids";
+import { ata, pda } from "./pda";
 
 export interface SnapshotValues {
   mint: PublicKey;

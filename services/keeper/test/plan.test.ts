@@ -2,7 +2,7 @@ import { Keypair } from "@solana/web3.js";
 import type { DepthSnapshot, Vault } from "@drawbridge/sdk";
 import { valuate } from "@drawbridge/sdk";
 import { describe, expect, it } from "vitest";
-import { deleveragePlan, priceSync } from "../src/plan.js";
+import { deleveragePlan, priceSync } from "../src/plan";
 
 // Arbitrary round numbers chosen to exercise the arithmetic; they describe no real market.
 const mint = Keypair.generate().publicKey;

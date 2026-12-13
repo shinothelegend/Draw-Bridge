@@ -2,7 +2,7 @@
  * What the services record and the web API reads. Raw CoinGecko inputs (evidence bundles and
  * cached series) expire within 24 hours; derived snapshot values mirror what is on chain.
  */
-import type { Db } from "./db.js";
+import type { Db } from "./db";
 
 export const EVIDENCE_TTL_MS = 24 * 3_600_000;
 

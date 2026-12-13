@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { decimalToScaled, scaledToDecimal } from "../src/decimal.js";
-import { computeSnapshot, volatilityBps, type DepthConfig, type Evidence } from "../src/engine.js";
-import { canonicalJson } from "../src/hash.js";
-import { exitValue, poolDepthE6 } from "../src/math.js";
+import { decimalToScaled, scaledToDecimal } from "../src/decimal";
+import { computeSnapshot, volatilityBps, type DepthConfig, type Evidence } from "../src/engine";
+import { canonicalJson } from "../src/hash";
+import { exitValue, poolDepthE6 } from "../src/math";
 
 const cfg = JSON.parse(
   readFileSync(new URL("../../../config/depth.json", import.meta.url), "utf8"),

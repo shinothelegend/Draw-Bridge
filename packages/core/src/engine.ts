@@ -2,8 +2,8 @@
  * Evidence -> snapshot numbers. The attestor runs this to sign; the Verify page runs the same
  * code in the browser on the published evidence, so a displayed number can be re-derived.
  */
-import { concentrationHaircutBps, poolDepthE6, tokenDepthE6, type PoolIn } from "./math.js";
-import { decimalToScaled } from "./decimal.js";
+import { concentrationHaircutBps, poolDepthE6, tokenDepthE6, type PoolIn } from "./math";
+import { decimalToScaled } from "./decimal";
 
 export interface DepthConfig {
   engineVersion: string;

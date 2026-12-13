@@ -29,8 +29,8 @@ import {
   TOKEN_PROGRAM_ID,
 } from "@solana/spl-token";
 import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram } from "@solana/web3.js";
-import { publish, publisher } from "../../services/attestor/src/publish.js";
-import { keepVault, type Ctx } from "../../services/keeper/src/keep.js";
+import { publish, publisher } from "../../services/attestor/src/publish";
+import { keepVault, type Ctx } from "../../services/keeper/src/keep";
 
 const USD = 1_000_000n;
 const connection = new Connection("http://127.0.0.1:8899", "confirmed");

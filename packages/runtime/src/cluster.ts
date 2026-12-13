@@ -1,7 +1,7 @@
 /** Deployed addresses and the devnet mint mapping, both written by the bootstrap script. */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { env, readJson, repoRoot } from "./env.js";
+import { env, readJson, repoRoot } from "./env";
 
 export interface ClusterConfig {
   cluster: "devnet" | "localnet" | "mainnet-beta";

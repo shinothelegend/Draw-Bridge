@@ -55,9 +55,9 @@ import {
 import { Connection, Keypair, PublicKey, SystemProgram } from "@solana/web3.js";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { collect } from "./collect.js";
-import { discover, type DiscoveryConfig } from "./discover.js";
-import { publish, publisher } from "./publish.js";
+import { collect } from "./collect";
+import { discover, type DiscoveryConfig } from "./discover";
+import { publish, publisher } from "./publish";
 
 interface VaultConfig {
   name: string;

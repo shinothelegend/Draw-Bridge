@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evidencePool } from "../src/evidence.js";
+import { evidencePool } from "../src/evidence";
 
 // Placeholder addresses and round figures: this checks which side of a pair is read.
 const pool = (base: string, quote: string) => ({

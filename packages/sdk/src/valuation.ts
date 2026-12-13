@@ -6,7 +6,7 @@ import {
   valueE6,
 } from "@drawbridge/core";
 import type { PublicKey } from "@solana/web3.js";
-import type { DepthSnapshot, TokenStatus, Vault } from "./accounts.js";
+import type { DepthSnapshot, TokenStatus, Vault } from "./accounts";
 
 export interface PositionMark {
   mint: PublicKey;

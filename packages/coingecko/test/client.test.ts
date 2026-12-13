@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { CoinGeckoClient, CoinGeckoError } from "../src/client.js";
+import { CoinGeckoClient, CoinGeckoError } from "../src/client";
 
 // Transport behaviour only: the responses here are control-flow stubs, not market data.
 const KEY = "test-key-not-real";

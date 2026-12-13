@@ -1,6 +1,6 @@
 import { Connection, Keypair, Transaction } from "@solana/web3.js";
 import { describe, expect, it } from "vitest";
-import { builders, pda, PROGRAM_ID, type Policy } from "../src/index.js";
+import { builders, pda, PROGRAM_ID, type Policy } from "../src/index";
 
 // Instructions are only built and serialised here; nothing is sent.
 const connection = new Connection("http://127.0.0.1:8899");

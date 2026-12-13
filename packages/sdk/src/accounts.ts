@@ -1,7 +1,7 @@
 import { BorshAccountsCoder, type Idl } from "@anchor-lang/core";
 import { PublicKey, type Connection } from "@solana/web3.js";
 import BN from "bn.js";
-import { IDL, PROGRAM_ID } from "./ids.js";
+import { IDL, PROGRAM_ID } from "./ids";
 
 export type ProgramName = keyof typeof IDL;
 export type TokenStatus = "Open" | "Capped" | "Raised" | "Sealed";

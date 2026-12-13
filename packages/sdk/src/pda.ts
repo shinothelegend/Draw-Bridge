@@ -1,6 +1,6 @@
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { PublicKey } from "@solana/web3.js";
-import { PROGRAM_ID } from "./ids.js";
+import { PROGRAM_ID } from "./ids";
 
 type Seed = string | PublicKey | Uint8Array;
 
