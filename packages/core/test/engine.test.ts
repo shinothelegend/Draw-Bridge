@@ -20,7 +20,7 @@ const evidence = (over: Partial<Evidence> = {}): Evidence => ({
   fetchedAt: "2026-12-13T00:00:00.000Z",
   priceUsd: "0.00002345",
   pools: [
-    { address: "a", dex: "raydium", createdAt: "2026-01-01T00:00:00Z", quoteMint: USDC, reserveUsd: "196000", quoteLiquidityUsd: null },
+    { address: "a", dex: "raydium", createdAt: "2026-01-01T00:00:00Z", counterMint: USDC, reserveUsd: "196000", counterLiquidityUsd: null },
   ],
   holders: [],
   closes: [],
@@ -50,8 +50,8 @@ describe("engine", () => {
   });
   it("uses reported quote liquidity only when it is lower than half the reserves", () => {
     const pool = evidence().pools[0]!;
-    const low = computeSnapshot(evidence({ pools: [{ ...pool, quoteLiquidityUsd: "49000" }] }), cfg);
-    const high = computeSnapshot(evidence({ pools: [{ ...pool, quoteLiquidityUsd: "150000" }] }), cfg);
+    const low = computeSnapshot(evidence({ pools: [{ ...pool, counterLiquidityUsd: "49000" }] }), cfg);
+    const high = computeSnapshot(evidence({ pools: [{ ...pool, counterLiquidityUsd: "150000" }] }), cfg);
     expect(low.depthE6).toBe(1_000_000_000n);
     expect(high.depthE6).toBe(2_000_000_000n);
   });
@@ -59,7 +59,7 @@ describe("engine", () => {
     const pool = evidence().pools[0]!;
     const young = computeSnapshot(evidence({ pools: [{ ...pool, createdAt: "2026-12-12T12:00:00Z" }] }), cfg);
     const clmm = computeSnapshot(evidence({ pools: [{ ...pool, dex: "orca" }] }), cfg);
-    const other = computeSnapshot(evidence({ pools: [{ ...pool, quoteMint: "Other" }] }), cfg);
+    const other = computeSnapshot(evidence({ pools: [{ ...pool, counterMint: "Other" }] }), cfg);
     expect(young.depthE6).toBe(600_000_000n);
     expect(clmm.depthE6).toBe(1_000_000_000n);
     expect(other.depthE6).toBe(0n);

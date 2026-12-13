@@ -22,10 +22,11 @@ export interface EvidencePool {
   address: string;
   dex: string;
   createdAt: string | null;
-  quoteMint: string;
+  /** The other asset of the pair: what a seller receives. The token may be base or quote. */
+  counterMint: string;
   reserveUsd: string;
-  /** USD on the quote side, from pool composition. Null when the pool does not report it. */
-  quoteLiquidityUsd: string | null;
+  /** USD value of the counter asset in the pool, from pool composition. Null if not reported. */
+  counterLiquidityUsd: string | null;
 }
 
 export interface Evidence {
@@ -79,11 +80,11 @@ export function ageHaircutBps(createdAt: string | null, fetchedAt: string, cfg: 
   return first.bps;
 }
 
-/** Quote side of a pool: the reported figure, never more than half of total reserves. */
-export function quoteSideE6(pool: EvidencePool): bigint {
+/** Counter side of a pool: the reported figure, never more than half of total reserves. */
+export function counterSideE6(pool: EvidencePool): bigint {
   const half = decimalToScaled(pool.reserveUsd, 6) / 2n;
-  if (pool.quoteLiquidityUsd === null) return half;
-  const reported = decimalToScaled(pool.quoteLiquidityUsd, 6);
+  if (pool.counterLiquidityUsd === null) return half;
+  const reported = decimalToScaled(pool.counterLiquidityUsd, 6);
   return reported < half ? reported : half;
 }
 
@@ -112,10 +113,10 @@ export function computeSnapshot(ev: Evidence, cfg: DepthConfig): SnapshotNumbers
   const floorE6 = BigInt(cfg.minPoolQuoteUsd) * 1_000_000n;
 
   const pools: PoolResult[] = ev.pools.map((pool) => {
-    const quoteE6 = quoteSideE6(pool);
+    const quoteE6 = counterSideE6(pool);
     const age = BigInt(ageHaircutBps(pool.createdAt, ev.fetchedAt, cfg));
     const type = BigInt(cfg.concentratedDexIds.includes(pool.dex) ? cfg.concentratedHaircutBps : 10_000);
-    const excluded: PoolExclusion | null = !quotes.has(pool.quoteMint)
+    const excluded: PoolExclusion | null = !quotes.has(pool.counterMint)
       ? "quote-not-allowed"
       : quoteE6 < floorE6
         ? "below-minimum"
