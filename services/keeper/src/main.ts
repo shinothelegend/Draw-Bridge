@@ -11,6 +11,7 @@ import {
   loadCluster,
   loadEnv,
   loadKeypair,
+  parseKeypairs,
   openDb,
   openStore,
   repoRoot,
@@ -29,7 +30,9 @@ async function main(): Promise<void> {
   const connection = new Connection(env("SOLANA_RPC_URL", cluster.rpcUrl), "confirmed");
   const ctx: Ctx = {
     connection,
-    operator: loadKeypair(join(repoRoot(), env("OPERATOR_KEY", "secrets/operator.json"))),
+    operator: env("OPERATOR_SECRET")
+      ? parseKeypairs(env("OPERATOR_SECRET"))[0]!
+      : loadKeypair(join(repoRoot(), env("OPERATOR_KEY", "secrets/operator.json"))),
     sdk: builders(connection),
     store: await openStore(await openDb(databaseUrl())),
   };

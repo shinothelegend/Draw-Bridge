@@ -14,6 +14,8 @@ const config: NextConfig = {
   outputFileTracingIncludes: { "/**": ["../../config/**", "../../pnpm-workspace.yaml"] },
   // The CoinGecko key is used by the attestor only; nothing here may read it.
   poweredByHeader: false,
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default config;

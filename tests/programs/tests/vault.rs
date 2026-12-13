@@ -181,3 +181,27 @@ fn pause_stops_trading_and_only_the_guardian_resumes() {
     w.set_pause(&guardian, false).unwrap();
     w.buy(t, USD).unwrap();
 }
+
+/// The pool is not trusted: a trade more than the slippage limit worse than the attested price fails.
+#[test]
+fn a_swap_far_from_the_attested_price_is_rejected() {
+    let (mut w, t, _) = world();
+    w.buy(t, 1_000 * USD).unwrap();
+    let (pool, mint, usdc) = (w.tokens[t].pool, w.tokens[t].mint, w.usdc);
+    let (tokens, cash) = (w.balance(&w.tokens[t].pool_token), w.balance(&w.tokens[t].pool_usdc));
+
+    // Pool quotes the token 20% dear: buying is refused.
+    w.set_balance(&pool, &usdc, cash / 5 * 6);
+    assert!(w.buy(t, 500 * USD).is_err());
+
+    // Pool quotes the token 20% cheap: selling is refused.
+    w.set_balance(&pool, &usdc, cash / 5 * 4);
+    let some = held(&w) / 4;
+    assert!(w.sell(t, some).is_err());
+
+    // Back at the attested price the same sale goes through.
+    w.set_balance(&pool, &usdc, cash);
+    w.set_balance(&pool, &mint, tokens);
+    w.svm.expire_blockhash();
+    w.sell(t, some).unwrap();
+}

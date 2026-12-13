@@ -17,6 +17,7 @@ import {
   openDb,
   openStore,
   readJson,
+  parseKeypairs,
   repoRoot,
 } from "@drawbridge/runtime";
 import { Connection, PublicKey } from "@solana/web3.js";
@@ -33,14 +34,18 @@ function chain(): Publisher | null {
   const cluster = loadCluster();
   const dir = join(repoRoot(), env("ATTESTOR_KEY_DIR", "secrets/attestors"));
   const operator = join(repoRoot(), env("OPERATOR_KEY", "secrets/operator.json"));
-  if (!cluster || !existsSync(dir) || !existsSync(operator)) return null;
+  const operatorEnv = env("OPERATOR_SECRET");
+  const attestorEnv = env("ATTESTOR_SECRETS");
+  if (!cluster || !(operatorEnv || existsSync(operator)) || !(attestorEnv || existsSync(dir))) return null;
   return publisher({
     connection: new Connection(env("SOLANA_RPC_URL", cluster.rpcUrl), "confirmed"),
-    submitter: loadKeypair(operator),
-    attestors: readdirSync(dir)
-      .filter((f) => f.endsWith(".json"))
-      .sort()
-      .map((f) => loadKeypair(join(dir, f))),
+    submitter: operatorEnv ? parseKeypairs(operatorEnv)[0]! : loadKeypair(operator),
+    attestors: attestorEnv
+      ? parseKeypairs(attestorEnv)
+      : readdirSync(dir)
+          .filter((f) => f.endsWith(".json"))
+          .sort()
+          .map((f) => loadKeypair(join(dir, f))),
     threshold: 2,
     config: new PublicKey(cluster.oracleConfig),
     registry: new PublicKey(cluster.registry),

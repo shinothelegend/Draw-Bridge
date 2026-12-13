@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+secrets
+data
+target
+node_modules
+**/node_modules
+**/.next
+.agents
+.claude

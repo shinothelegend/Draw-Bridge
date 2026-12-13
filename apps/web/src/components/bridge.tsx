@@ -1,7 +1,7 @@
 import type { TokenStatus } from "@/lib/types";
 
 /** Deck angle for each state: down lets buys across, up stops them. */
-const ANGLE: Record<TokenStatus, number> = { Open: 0, Capped: 9, Raised: 42, Sealed: 68 };
+const ANGLE: Record<TokenStatus, number> = { Open: 0, Capped: 9, Raised: 36, Sealed: 62 };
 const STROKE: Record<TokenStatus, string> = {
   Open: "var(--color-open)",
   Capped: "var(--color-capped)",
@@ -10,7 +10,7 @@ const STROKE: Record<TokenStatus, string> = {
 };
 
 /**
- * A bascule bridge in elevation. The span's angle is a real state; the staff gauge on the
+ * A double-leaf bascule bridge in elevation. The leaves' angle is a real state; the staff gauge on the
  * far pier reads the position against its cap.
  */
 export function Bridge({ status, fill, label }: { status: TokenStatus; fill: number | null; label: string }) {
@@ -43,20 +43,24 @@ export function Bridge({ status, fill, label }: { status: TokenStatus; fill: num
           <line key={y} x1="728" x2="792" y1={y} y2={y} />
         ))}
       </g>
-      {/* span and counterweight turn about the pivot */}
-      <g className="bascule" style={{ "--angle": `${-angle}deg`, transformOrigin: "280px 204px" } as React.CSSProperties}>
-        <path d="M280 198h440v12H280z" fill="var(--color-slate-2)" stroke="var(--color-bone)" strokeWidth="1.5" />
-        <path d="M280 198h440" stroke={STROKE[status]} strokeWidth="3" />
-        <g stroke="var(--color-bone-3)" strokeWidth="1">
-          {Array.from({ length: 10 }, (_, i) => (
-            <path key={i} d={`M${300 + i * 42} 210l21 16 21-16`} fill="none" />
-          ))}
-          <line x1="321" x2="699" y1="226" y2="226" />
+      {/* each leaf and its counterweight turn about a pivot; the right one is the left mirrored */}
+      {[undefined, "translate(1000 0) scale(-1 1)"].map((mirror, side) => (
+        <g key={side} transform={mirror}>
+          <g className="bascule" style={{ "--angle": `${-angle}deg`, transformOrigin: "280px 204px" } as React.CSSProperties}>
+            <path d="M280 198h218v12H280z" fill="var(--color-slate-2)" stroke="var(--color-bone)" strokeWidth="1.5" />
+            <path d="M280 198h218" stroke={STROKE[status]} strokeWidth="3" />
+            <g stroke="var(--color-bone-3)" strokeWidth="1" fill="none">
+              {Array.from({ length: 5 }, (_, i) => (
+                <path key={i} d={`M${294 + i * 40} 210l20 16 20-16`} />
+              ))}
+              <line x1="314" x2="474" y1="226" y2="226" />
+            </g>
+            <path d="M280 204h-58" stroke="var(--color-bone)" strokeWidth="4" />
+            <rect x="196" y="190" width="30" height="40" fill="var(--color-slate-2)" stroke="var(--color-bone-3)" />
+          </g>
+          <circle cx="280" cy="204" r="9" fill="var(--color-night)" stroke="var(--color-brass)" strokeWidth="3" />
         </g>
-        <path d="M280 204h-58" stroke="var(--color-bone)" strokeWidth="4" />
-        <rect x="196" y="190" width="30" height="40" fill="var(--color-slate-2)" stroke="var(--color-bone-3)" />
-      </g>
-      <circle cx="280" cy="204" r="9" fill="var(--color-night)" stroke="var(--color-brass)" strokeWidth="3" />
+      ))}
       {/* staff gauge: full height of the rule is the cap */}
       <g>
         <rect x="826" y="60" width="26" height="150" fill="var(--color-well)" stroke="var(--color-bone-3)" />
@@ -73,7 +77,7 @@ export function Bridge({ status, fill, label }: { status: TokenStatus; fill: num
           <line key={i} x1="852" x2={i % 5 === 0 ? 868 : 860} y1={210 - i * 15} y2={210 - i * 15} stroke="var(--color-bone-3)" />
         ))}
         <line x1="816" x2="876" y1="85" y2="85" stroke="var(--color-brass)" strokeWidth="2" />
-        <text x="882" y="89" fill="var(--color-brass)" fontSize="13" className="num">
+        <text x="882" y="89" fill="var(--color-brass)" fontSize="13" className="num max-sm:hidden">
           cap
         </text>
       </g>

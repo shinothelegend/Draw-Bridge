@@ -2,9 +2,17 @@ import { Keypair, Transaction, type Connection, type TransactionInstruction } fr
 import { createPrivateKey, sign } from "node:crypto";
 import { readFileSync } from "node:fs";
 
+const fromBytes = (bytes: number[]): Keypair => Keypair.fromSecretKey(Uint8Array.from(bytes));
+
 /** Reads the Solana CLI keypair format: a JSON array of 64 bytes. */
 export function loadKeypair(path: string): Keypair {
-  return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(path, "utf8")) as number[]));
+  return fromBytes(JSON.parse(readFileSync(path, "utf8")) as number[]);
+}
+
+/** Keys held in an environment variable, for hosts without a disk: one keypair, or a list of them. */
+export function parseKeypairs(json: string): Keypair[] {
+  const value = JSON.parse(json) as number[] | number[][];
+  return (Array.isArray(value[0]) ? (value as number[][]) : [value as number[]]).map(fromBytes);
 }
 
 /** PKCS#8 wrapper for a raw Ed25519 seed. */

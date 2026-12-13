@@ -1,6 +1,8 @@
 use super::*;
 use proptest::prelude::*;
 
+use crate::ed25519;
+
 #[test]
 fn pool_depth_matches_closed_form() {
     // $98,000 quote side at 2% impact: 98_000 * 0.02 / 0.98 = $2,000
@@ -130,5 +132,46 @@ proptest! {
         let split = ticket_share(a, requested, filled, usdc).unwrap().1
             + ticket_share(b, requested, filled, usdc).unwrap().1;
         prop_assert!(split <= whole);
+    }
+}
+
+/// Instruction data laid out as the precompile expects: header, key, signature, message.
+fn ed25519_data(message: &[u8]) -> Vec<u8> {
+    let (pk, sig, msg) = (16u16, 48u16, 112u16);
+    let mut d = vec![1, 0];
+    for v in [sig, u16::MAX, pk, u16::MAX, msg, message.len() as u16, u16::MAX] {
+        d.extend_from_slice(&v.to_le_bytes());
+    }
+    d.extend_from_slice(&[7; 32]);
+    d.extend_from_slice(&[9; 64]);
+    d.extend_from_slice(message);
+    d
+}
+
+#[test]
+fn signature_data_must_be_whole_single_and_self_contained() {
+    let good = ed25519_data(b"snapshot");
+    let parsed = ed25519::parse(&good).unwrap();
+    assert_eq!(parsed.pubkey, [7; 32]);
+    assert_eq!(parsed.message, b"snapshot");
+
+    for len in 0..good.len() {
+        assert!(ed25519::parse(&good[..len]).is_none(), "accepted {len} bytes");
+    }
+    for count in [0, 2] {
+        let mut d = good.clone();
+        d[0] = count;
+        assert!(ed25519::parse(&d).is_none());
+    }
+    // Any index pointing at another instruction, and any offset past the end.
+    for at in [4, 8, 14] {
+        let mut d = good.clone();
+        d[at..at + 2].copy_from_slice(&0u16.to_le_bytes());
+        assert!(ed25519::parse(&d).is_none());
+    }
+    for at in [2, 6, 10, 12] {
+        let mut d = good.clone();
+        d[at..at + 2].copy_from_slice(&u16::MAX.to_le_bytes());
+        assert!(ed25519::parse(&d).is_none());
     }
 }

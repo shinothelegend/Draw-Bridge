@@ -43,11 +43,11 @@ export function Header({ cluster }: { cluster: string }) {
   const path = usePathname();
   return (
     <header className="border-b border-rule">
-      <div className="page flex flex-wrap items-center gap-x-6 gap-y-1 py-3">
-        <Link href="/" className="font-display text-lg">
+      <div className="page flex flex-wrap items-center gap-x-6 gap-y-1 py-2">
+        <Link href="/" className="order-1 inline-flex min-h-11 items-center font-display text-lg">
           Drawbridge
         </Link>
-        <nav aria-label="Main" className="order-last -mx-2 flex w-full overflow-x-auto md:order-none md:w-auto">
+        <nav aria-label="Main" className="order-4 -mx-1.5 flex basis-full overflow-x-auto [scrollbar-width:none] xl:order-2 xl:basis-auto">
           {NAV.map(([href, label]) => {
             const active = path.startsWith(href);
             return (
@@ -56,7 +56,7 @@ export function Header({ cluster }: { cluster: string }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={clsx(
-                  "inline-flex min-h-11 items-center px-2 whitespace-nowrap",
+                  "inline-flex min-h-11 items-center px-1.5 whitespace-nowrap xl:px-2",
                   active ? "text-bone underline decoration-brass decoration-2 underline-offset-8" : "text-bone-3 hover:text-bone",
                 )}
               >
@@ -65,9 +65,11 @@ export function Header({ cluster }: { cluster: string }) {
             );
           })}
         </nav>
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
+        <div className="order-3 flex basis-full flex-wrap items-center gap-3 xl:ml-auto xl:basis-auto">
           <Freshness />
           <span className="num rounded-sm border border-rule-strong px-2 py-1 text-xs text-bone-2">{cluster}</span>
+        </div>
+        <div className="order-2 ml-auto xl:order-4 xl:ml-0">
           <WalletButton />
         </div>
       </div>

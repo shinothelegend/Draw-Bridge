@@ -175,6 +175,19 @@ async function main(): Promise<void> {
   await createMint(usdc, 6);
   const usdcMint = usdc.publicKey;
 
+  // The web app's test-USDC faucet: its own key, holding only test tokens and fee money.
+  const faucet = keypair("secrets/faucet.json").publicKey;
+  if ((await connection.getBalance(faucet)) < 0.01e9) {
+    await run([SystemProgram.transfer({ fromPubkey: me, toPubkey: faucet, lamports: 0.05e9 })]);
+  }
+  const held = await getAccount(connection, ata(faucet, usdcMint)).then((a) => a.amount, () => 0n);
+  if (held < 1_000_000n * USD) {
+    await run([
+      createAssociatedTokenAccountIdempotentInstruction(me, ata(faucet, usdcMint), faucet, usdcMint),
+      createMintToInstruction(usdcMint, ata(faucet, usdcMint), me, 10_000_000n * USD - held),
+    ]);
+  }
+
   // Tokens, from live data
   const api = endpoints(new CoinGeckoClient({ apiKey: env("COINGECKO_API_KEY") }));
   const store = await openStore(await openDb(databaseUrl()));

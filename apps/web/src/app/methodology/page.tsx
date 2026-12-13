@@ -42,7 +42,7 @@ i  price impact tolerated: ${pct(i, 0)}`}</Formula>
 
       <Section title="Depth of a token">
         <Formula>{`exit depth = concentration factor × Σ pools ( depth × age factor × venue factor )`}</Formula>
-        <table className="table mt-4 text-[0.8125rem]">
+        <table className="table mt-4 text-[0.8125rem] [&_td]:break-words [&_td]:whitespace-normal">
           <thead>
             <tr>
               <th scope="col">Constant</th>

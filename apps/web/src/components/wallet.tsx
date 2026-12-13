@@ -1,7 +1,7 @@
 "use client";
 
 import { ConnectionProvider, useWallet, WalletProvider } from "@solana/wallet-adapter-react";
-import { useRef, type ReactNode } from "react";
+import { useRef, useSyncExternalStore, type ReactNode } from "react";
 import { short } from "@/lib/format";
 
 /** Wallets announce themselves through the Wallet Standard; none are bundled. */
@@ -15,7 +15,11 @@ export function Providers({ endpoint, children }: { endpoint: string; children: 
   );
 }
 
+const never = () => () => {};
+
 export function WalletButton() {
+  // Which wallets exist is only known in the browser, so the first render must not depend on it.
+  const mounted = useSyncExternalStore(never, () => true, () => false);
   const { wallets, publicKey, select, disconnect, connecting } = useWallet();
   const dialog = useRef<HTMLDialogElement>(null);
   return (
@@ -38,7 +42,7 @@ export function WalletButton() {
                 Disconnect
               </button>
             </>
-          ) : wallets.length ? (
+          ) : mounted && wallets.length ? (
             wallets.map((w) => (
               <button
                 key={w.adapter.name}

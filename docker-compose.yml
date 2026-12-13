@@ -1,0 +1,41 @@
+# Needs .env (see .env.example) and, after `pnpm bootstrap`, secrets/ and config/cluster.devnet.json.
+x-app: &app
+  build: .
+  image: drawbridge
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://drawbridge:${POSTGRES_PASSWORD:-local-only}@db:5432/drawbridge
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: drawbridge
+      POSTGRES_DB: drawbridge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "drawbridge"]
+      interval: 5s
+      retries: 10
+
+  web:
+    <<: *app
+    ports: ["3000:3000"]
+
+  attestor:
+    <<: *app
+    command: ["pnpm", "--filter", "@drawbridge/attestor", "start"]
+    volumes: ["./secrets:/app/secrets:ro"]
+
+  keeper:
+    <<: *app
+    command: ["pnpm", "--filter", "@drawbridge/keeper", "start"]
+    volumes: ["./secrets:/app/secrets:ro"]
+
+volumes:
+  pg:
