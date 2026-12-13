@@ -16,6 +16,8 @@ export interface DepthConfig {
   volatility: { timeframe: string; candles: number; periodsPerDay: number };
   minPoolQuoteUsd: number;
   maxPools: number;
+  /** Holder labels that mark a pool vault, which is left out of concentration. */
+  poolHolderLabels: string[];
 }
 
 export interface EvidencePool {

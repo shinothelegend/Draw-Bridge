@@ -94,10 +94,17 @@ export const endpoints = (cg: CoinGeckoClient) => ({
   usage: () => cg.get("/key", usageSchema),
 
   /** Analyst plan. Server-side discovery filters. */
-  megafilter: (p: { reserveMinUsd: number; volumeMinUsd: number; ageMinHours: number; page?: number }) =>
+  megafilter: (p: {
+    reserveMinUsd: number;
+    reserveMaxUsd?: number;
+    volumeMinUsd: number;
+    ageMinHours: number;
+    page?: number;
+  }) =>
     cg.get("/onchain/pools/megafilter", poolList, {
       networks: NETWORK,
       reserve_in_usd_min: p.reserveMinUsd,
+      reserve_in_usd_max: p.reserveMaxUsd,
       h24_volume_usd_min: p.volumeMinUsd,
       pool_created_hour_min: p.ageMinHours,
       sort: "h24_volume_usd_desc",

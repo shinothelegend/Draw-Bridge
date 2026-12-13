@@ -3,15 +3,18 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.11.2",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "pnpm -r --if-present run build",
     "test": "pnpm -r --if-present run test",
     "typecheck": "pnpm -r --if-present run typecheck",
     "dev": "pnpm --filter @drawbridge/web dev",
-    "attestor:dev": "pnpm --filter @drawbridge/attestor dev",
-    "keeper:dev": "pnpm --filter @drawbridge/keeper dev",
+    "attestor:dev": "pnpm --filter @drawbridge/attestor start",
+    "keeper:dev": "pnpm --filter @drawbridge/keeper start",
     "golden": "pnpm --filter @drawbridge/core golden",
-    "scan": "node scripts/secret-scan.mjs --history"
+    "scan": "node scripts/secret-scan.mjs --history",
+    "bootstrap": "pnpm --filter @drawbridge/attestor bootstrap"
   }
 }

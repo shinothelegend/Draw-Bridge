@@ -17,5 +17,6 @@
   "concentrationHaircut": { "freeTop10Bps": 2000, "maxTop10Bps": 8000, "floorBps": 5000 },
   "volatility": { "timeframe": "hour", "candles": 168, "periodsPerDay": 24 },
   "minPoolQuoteUsd": 1000,
-  "maxPools": 20
+  "maxPools": 20,
+  "poolHolderLabels": ["pool", "amm", "raydium", "orca", "whirlpool", "meteora", "pumpswap", "pump.fun", "liquidity"]
 }

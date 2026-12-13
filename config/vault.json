@@ -1,0 +1,20 @@
+{
+  "name": "Gatehouse I",
+  "seed": "1",
+  "epochLenSlots": 750,
+  "tokens": 4,
+  "policy": {
+    "maxNavBpsPerToken": 2500,
+    "depthKBps": 10000,
+    "maxLongtailBps": 7000,
+    "minBufferBps": 1000,
+    "concVetoBps": 6000,
+    "maxSlippageBps": 300,
+    "deleverageBountyBps": 30,
+    "maxAgeSlots": "1500",
+    "timelockSlots": "9000",
+    "maxTvlE6": "2000000000000"
+  },
+  "oracle": { "rampSlots": "750", "maxObservedLagSlots": "300" },
+  "registry": { "threshold": 2, "minStakeLamports": "20000000", "cooldownSlots": "216000" }
+}
