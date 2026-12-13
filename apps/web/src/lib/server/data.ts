@@ -44,7 +44,14 @@ import type {
 loadEnv();
 
 let storePromise: Promise<Store> | null = null;
-const store = (): Promise<Store> => (storePromise ??= openDb(databaseUrl()).then((db) => openStore(db)));
+const store = (): Promise<Store> =>
+  (storePromise ??= openDb(databaseUrl())
+    .then((db) => openStore(db))
+    // A failed connection is tried again on the next request, not remembered.
+    .catch((e: unknown) => {
+      storePromise = null;
+      throw e;
+    }));
 
 const rpcUrl = (cluster: ClusterConfig | null): string =>
   env("SOLANA_RPC_URL", cluster?.rpcUrl ?? "https://api.devnet.solana.com");

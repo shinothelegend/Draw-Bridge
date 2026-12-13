@@ -23,5 +23,12 @@ export const env = (name: string, fallback = ""): string => process.env[name]?.t
 export const readJson = <T>(relative: string): T =>
   JSON.parse(readFileSync(join(/*turbopackIgnore: true*/ repoRoot(), relative), "utf8")) as T;
 
-export const databaseUrl = (): string =>
-  env("DATABASE_URL", join(/*turbopackIgnore: true*/ repoRoot(), "data", "drawbridge.db"));
+export const DATABASE_MISSING = "DATABASE_URL is not set";
+
+export function databaseUrl(): string {
+  const url = env("DATABASE_URL") || env("POSTGRES_URL");
+  if (url) return url;
+  // A serverless host has no disk to keep a local database on.
+  if (env("VERCEL")) throw new Error(DATABASE_MISSING);
+  return join(/*turbopackIgnore: true*/ repoRoot(), "data", "drawbridge.db");
+}

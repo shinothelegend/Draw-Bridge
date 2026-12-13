@@ -1,4 +1,5 @@
 import "server-only";
+import { DATABASE_MISSING } from "@drawbridge/runtime";
 
 /** JSON with a short shared cache; failures report a single line and no internals. */
 export async function respond(load: () => Promise<unknown>, maxAge = 5): Promise<Response> {
@@ -10,7 +11,8 @@ export async function respond(load: () => Promise<unknown>, maxAge = 5): Promise
     });
   } catch (e) {
     console.error(e);
-    return Response.json({ error: "Source unavailable" }, { status: 503 });
+    const error = (e as Error).message === DATABASE_MISSING ? "Database not set up" : "Source unavailable";
+    return Response.json({ error }, { status: 503 });
   }
 }
 
