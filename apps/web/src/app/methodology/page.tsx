@@ -108,7 +108,7 @@ i  price impact tolerated: ${pct(i, 0)}`}</Formula>
       </div>
 
       <Section title="What the vault does with it">
-        <div className="grid items-center gap-x-10 gap-y-3 *:min-w-0 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid items-center gap-x-10 gap-y-3 *:min-w-0 lg:grid-cols-[auto_minmax(16rem,1fr)]">
         <Formula>{`cap           = min( max NAV share × NAV , k × exit depth )
 value at exit = spot × H / (H + spot),   H = depth × (1 − i) / i
 Exit-NAV      = USDC + Σ value at exit
