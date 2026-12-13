@@ -40,6 +40,9 @@
   --ease-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
 }
 
+:root {
+  --island: clamp(11rem, min(18vw, 30vh), 30rem);
+}
 html {
   /* Everything is sized in rem, so the whole interface grows with the screen. */
   font-size: clamp(16px, 0.5vw + 8.8px, 20px);
@@ -338,9 +341,9 @@ p {
 }
 .island {
   position: absolute;
-  left: -1vw;
-  bottom: -1vh;
-  width: clamp(11rem, min(17vw, 28vh), 28rem);
+  left: 0.5vw;
+  bottom: 1vh;
+  width: var(--island);
   aspect-ratio: 960 / 800;
 }
 .island img {
@@ -355,6 +358,20 @@ p {
 }
 .crown-1 {
   transform-origin: 71.2% 32.1%;
+}
+
+/* Stacked on narrow screens, the island sits under the reading; on wide ones, beside it. */
+.shore {
+  display: flex;
+  align-items: center;
+  padding: 3rem 1rem calc(var(--island) * 0.85 + 2rem);
+}
+@media (min-width: 64rem) {
+  .shore {
+    min-height: calc(var(--island) * 0.85 + 3rem);
+    /* The right side keeps room for Pip and an open tip. */
+    padding: 2.5rem min(25rem, 23vw) 2rem calc(var(--island) + 2.5vw);
+  }
 }
 
 /* The highlight that slides to the page you pick. */

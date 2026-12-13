@@ -14,6 +14,8 @@ const config: NextConfig = {
   outputFileTracingIncludes: { "/**": ["../../config/**", "../../pnpm-workspace.yaml"] },
   // The CoinGecko key is used by the attestor only; nothing here may read it.
   poweredByHeader: false,
+  // The floating dev badge sat on top of the island; build errors still show their overlay.
+  devIndicators: false,
   agentRules: false,
   experimental: { agentUpgrade: false },
 };

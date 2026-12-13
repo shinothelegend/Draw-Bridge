@@ -42,6 +42,9 @@ export function Scene() {
         <Wave className="wave-a" y={56} a={30} fill="#b4e6ee" />
         <Wave className="wave-b" y={104} a={38} fill="#90d8e6" />
       </svg>
+      <svg className="waves waves-front" viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <Wave className="wave-a" y={196} a={30} fill="#6cc7db" />
+      </svg>
       <div className="island">
         {/* eslint-disable @next/next/no-img-element */}
         <img src="/art/island.webp" alt="" width={960} height={800} />
@@ -49,9 +52,6 @@ export function Scene() {
         <img src="/art/island-crown-1.webp" alt="" width={960} height={800} className="crown crown-1" />
         {/* eslint-enable @next/next/no-img-element */}
       </div>
-      <svg className="waves waves-front" viewBox="0 0 1440 240" preserveAspectRatio="none">
-        <Wave className="wave-a" y={196} a={30} fill="#6cc7db" />
-      </svg>
 
       {/* Edge refraction for the header glass. */}
       <svg width="0" height="0">

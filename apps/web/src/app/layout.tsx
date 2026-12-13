@@ -7,6 +7,7 @@ import { Cursor } from "@/components/cursor";
 import { Header } from "@/components/header";
 import { Pip } from "@/components/pip";
 import { Scene } from "@/components/scene";
+import { Shore } from "@/components/shore";
 import { Providers } from "@/components/wallet";
 import { deployment } from "@/lib/server/data";
 import "./globals.css";
@@ -36,15 +37,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main" className="page flex-1 pt-8 pb-16">
             {children}
           </main>
-          <footer className="page pb-[clamp(8rem,19vw,24rem)]">
-            <div className="plate flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-              <Attribution />
-              <p className="max-w-xl text-sm text-ink-3">
-                Devnet test tokens mirror mainnet market data. Attestors are run by the team.{" "}
-                <Link className="link" href="/methodology#limits">
-                  Limits
-                </Link>
-              </p>
+          <footer>
+            <div className="page">
+              <div className="plate flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+                <Attribution />
+                <p className="max-w-xl text-sm text-ink-3">
+                  Devnet test tokens mirror mainnet market data. Attestors are run by the team.{" "}
+                  <Link className="link" href="/methodology#limits">
+                    Limits
+                  </Link>
+                </p>
+              </div>
+            </div>
+            {/* The water below: reading between the island and Pip. */}
+            <div className="shore">
+              <Shore />
             </div>
           </footer>
           <Pip />
