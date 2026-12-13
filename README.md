@@ -1,0 +1,130 @@
+# Drawbridge
+
+Solana vaults for long-tail tokens whose risk limits are enforced by programs, sized by **exit
+depth**: how much can actually be sold. Built for the Long Tail hackathon (Trading & Financial
+Markets).
+
+[![Data by CoinGecko API](apps/web/public/coingecko.svg)](https://www.coingecko.com/en/api)
+[Data by CoinGecko API](https://www.coingecko.com/en/api)
+
+## Status
+
+| Part | State |
+|---|---|
+| Programs | Built and tested: LiteSVM tests and a local-validator end-to-end run |
+| Devnet deployment | Not yet deployed |
+| Attestor and keeper | Run against a local validator with test inputs; not yet run against the live API |
+| Web app | Builds and runs; shows empty states until attestations exist |
+| Live link, video, screenshots | Not yet available |
+
+## How it works
+
+1. **Measure.** Attestors read a token's pools, holders and price from CoinGecko and compute exit
+   depth: for each pool, `R × i / (1 − i)` with `R` the value on the other side and `i = 2%`,
+   discounted for young pools, concentrated-liquidity venues and concentrated holders.
+2. **Attest.** A quorum signs the result. The oracle program verifies the signatures by instruction
+   introspection and stores it with a hash of the inputs.
+3. **Enforce.** A position is capped at `min(max NAV share × NAV, k × depth)`. When depth falls,
+   buys stop and anyone may sell the excess. Stale data means reduce-only.
+4. **Redeem.** Exits queue by epoch and are paid at **Exit-NAV**, what the holdings would fetch if
+   sold, pro rata when USDC is short. Deposits price at spot NAV.
+
+The web app's Verify panel repeats step 1 in the browser from the stored inputs and compares hash and
+values with the chain.
+
+## How CoinGecko API is used
+
+All calls are server-side, from the attestor, to `https://pro-api.coingecko.com/api/v3`
+(Analyst plan). The data is the product: without it there is no depth, no cap and no price.
+
+| Endpoint | Used for |
+|---|---|
+| `/onchain/pools/megafilter` | Choosing the watchlist: active pools inside the long-tail band |
+| `/onchain/networks/solana/tokens/{mint}` | Price, decimals, name |
+| `/onchain/networks/solana/tokens/{mint}/pools` | Which pools hold the token |
+| `/onchain/networks/solana/pools/multi/{addresses}` with composition | Reserves on each side, pool age, DEX |
+| `/onchain/networks/solana/tokens/{mint}/top_holders` | Concentration discount and veto |
+| `/onchain/networks/solana/tokens/{mint}/ohlcv/hour` | Realised volatility |
+| `/onchain/networks/solana/tokens/{mint}/holders_chart` | Holder history on the token page |
+
+Raw responses are kept at most 24 hours. Credit use is estimated in
+[docs/CREDIT_BUDGET.md](docs/CREDIT_BUDGET.md).
+
+## How Solana is used
+
+| Program | Address | Does |
+|---|---|---|
+| `drawbridge_registry` | `89bzk5ZSB6FGhJkGabYkT3ducVBf8UP1NvmdFBPDVM3` | Attestors, stake, equivocation slashing |
+| `drawbridge_oracle` | `4xG5f9abFd6rZfduT2qpk8kRsqybgVXhpfZ7mSZ6sLiM` | Ed25519 quorum, depth snapshots, ramp, staleness |
+| `drawbridge_vault` | `8XfAut45fxcKDTaX47r7rsCkHciaf3XGKgi1XAgpEwJi` | Caps, trades, deleverage, timelock, pause |
+| `drawbridge_exit_queue` | `5fBtWyYMWdK27QQMavsgh5iojEsAiqXsqyRCKaCaxEkj` | Epoch redemptions at Exit-NAV |
+| `devnet_cpmm` | `A8oqtFRXTcAdccDo4xS8SEYZerrVaXrRCjwJpFkwWasL` | Constant-product pool for devnet trading |
+
+These are the declared addresses; nothing is deployed yet, so there are no transaction links.
+The web app connects any Wallet Standard wallet for deposits and redemptions.
+
+## Devnet disclosure
+
+Devnet has no real long-tail markets. Vaults trade **test tokens** in test pools. Each test token
+mirrors one mainnet token (`config/mint_map.json`): its depth, price and holder figures are that
+token's real mainnet data, the pool is seeded from its measured liquidity, and a keeper holds the
+pool price at the attested price. The app labels this.
+
+## Run it
+
+Needs Node 24, pnpm 12, and for the programs Rust, Solana CLI and Anchor 1.2 (Linux, macOS or WSL).
+
+```bash
+pnpm install
+pnpm test            # TypeScript packages and services
+pnpm typecheck
+```
+
+Programs:
+
+```bash
+anchor build --ignore-keys
+cargo test           # math, golden vectors, program tests
+```
+
+End to end on a local validator, in two terminals:
+
+```bash
+bash scripts/validator.sh
+pnpm --filter @drawbridge/e2e e2e
+```
+
+With live data (needs `COINGECKO_API_KEY` in `.env`, see `.env.example`):
+
+```bash
+cp .env.example .env
+pnpm attestor:dev    # computes and stores; publishes once a cluster config exists
+pnpm dev             # http://localhost:3000
+```
+
+Deploying your own copy to devnet: run `anchor keys sync`, `anchor build`,
+`anchor deploy --provider.cluster devnet`, then `pnpm bootstrap` (creates keys under `secrets/`,
+test mints, pools and a vault, and writes `config/cluster.devnet.json`), then `pnpm keeper:dev`.
+`docker compose up` runs the web app, attestor and keeper with Postgres.
+
+## Limits
+
+- Depth is an estimate and does not guarantee a fill.
+- Concentrated liquidity is approximated by a flat factor, not read from ticks.
+- **The team runs every attestor.** The quorum protects against a lost or misused key, not against
+  the operator.
+- Reserve history is not available, so past depth exists only from when recording began.
+- The constants are labelled assumptions, not fitted results.
+- The programs are not audited. See [docs/MAINNET_CHECKLIST.md](docs/MAINNET_CHECKLIST.md).
+
+## Layout
+
+```
+programs/            five Anchor programs
+crates/              fixed-point math shared by the programs
+packages/            core (TS math and engine), coingecko, sdk, runtime
+services/            attestor, keeper
+apps/web/            Next.js app
+tests/               program tests, golden vectors, local end-to-end
+docs/                design, invariants, credit budget, mainnet checklist, demo script
+```
