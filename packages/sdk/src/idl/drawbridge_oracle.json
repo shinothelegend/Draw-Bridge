@@ -1,0 +1,552 @@
+{
+  "address": "4xG5f9abFd6rZfduT2qpk8kRsqybgVXhpfZ7mSZ6sLiM",
+  "metadata": {
+    "name": "drawbridge_oracle",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "init_config",
+      "discriminator": [
+        23,
+        235,
+        115,
+        232,
+        168,
+        96,
+        1,
+        231
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "registry"
+          ]
+        },
+        {
+          "name": "registry"
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "ramp_slots",
+          "type": "u64"
+        },
+        {
+          "name": "max_observed_lag_slots",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "submit_snapshot",
+      "docs": [
+        "The signatures must be verified by Ed25519 instructions earlier in this transaction.",
+        "Anyone may relay them; the submitter only pays."
+      ],
+      "discriminator": [
+        38,
+        160,
+        21,
+        51,
+        100,
+        75,
+        87,
+        198
+      ],
+      "accounts": [
+        {
+          "name": "submitter",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "registry",
+          "relations": [
+            "config"
+          ]
+        },
+        {
+          "name": "snapshot",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  110,
+                  97,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "config"
+              },
+              {
+                "kind": "arg",
+                "path": "args.mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "instructions",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "SnapshotArgs"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "DepthSnapshot",
+      "discriminator": [
+        236,
+        143,
+        223,
+        164,
+        202,
+        91,
+        182,
+        79
+      ]
+    },
+    {
+      "name": "OracleConfig",
+      "discriminator": [
+        133,
+        196,
+        152,
+        50,
+        27,
+        21,
+        145,
+        254
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "OracleConfigured",
+      "discriminator": [
+        111,
+        102,
+        175,
+        86,
+        180,
+        219,
+        55,
+        79
+      ]
+    },
+    {
+      "name": "SnapshotPublished",
+      "discriminator": [
+        155,
+        203,
+        17,
+        165,
+        216,
+        224,
+        11,
+        239
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "BadParameter",
+      "msg": "parameter out of range"
+    },
+    {
+      "code": 6001,
+      "name": "ObservedInFuture",
+      "msg": "observed slot is in the future"
+    },
+    {
+      "code": 6002,
+      "name": "ObservationTooOld",
+      "msg": "observation is too old"
+    },
+    {
+      "code": 6003,
+      "name": "EpochNotIncreasing",
+      "msg": "epoch must increase"
+    },
+    {
+      "code": 6004,
+      "name": "BadSignatureInstruction",
+      "msg": "malformed Ed25519 instruction"
+    },
+    {
+      "code": 6005,
+      "name": "MessageMismatch",
+      "msg": "signed message does not match the submitted values"
+    },
+    {
+      "code": 6006,
+      "name": "UnknownSigner",
+      "msg": "signer is not a registered attestor"
+    },
+    {
+      "code": 6007,
+      "name": "InactiveSigner",
+      "msg": "signer is not active"
+    },
+    {
+      "code": 6008,
+      "name": "DuplicateSigner",
+      "msg": "the same attestor signed twice"
+    },
+    {
+      "code": 6009,
+      "name": "QuorumNotMet",
+      "msg": "not enough attestor signatures"
+    }
+  ],
+  "types": [
+    {
+      "name": "Attestor",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "key",
+            "type": "pubkey"
+          },
+          {
+            "name": "stake",
+            "type": "u64"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "slashed",
+            "type": "bool"
+          },
+          {
+            "name": "since_slot",
+            "type": "u64"
+          },
+          {
+            "name": "exit_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DepthSnapshot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "u64"
+          },
+          {
+            "name": "price_e12",
+            "type": "u64"
+          },
+          {
+            "name": "base_depth_e6",
+            "type": "u64"
+          },
+          {
+            "name": "target_depth_e6",
+            "type": "u64"
+          },
+          {
+            "name": "ramp_start_slot",
+            "type": "u64"
+          },
+          {
+            "name": "ramp_slots",
+            "type": "u64"
+          },
+          {
+            "name": "impact_bps",
+            "type": "u16"
+          },
+          {
+            "name": "conc_top10_bps",
+            "type": "u16"
+          },
+          {
+            "name": "vol_bps",
+            "type": "u16"
+          },
+          {
+            "name": "pools_counted",
+            "type": "u8"
+          },
+          {
+            "name": "evidence_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "last_slot",
+            "type": "u64"
+          },
+          {
+            "name": "signers_bitmap",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OracleConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "ramp_slots",
+            "type": "u64"
+          },
+          {
+            "name": "max_observed_lag_slots",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OracleConfigured",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "ramp_slots",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Registry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "threshold",
+            "type": "u8"
+          },
+          {
+            "name": "min_stake",
+            "type": "u64"
+          },
+          {
+            "name": "cooldown_slots",
+            "type": "u64"
+          },
+          {
+            "name": "attestors",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "Attestor"
+                }
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SnapshotArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "u64"
+          },
+          {
+            "name": "price_e12",
+            "type": "u64"
+          },
+          {
+            "name": "depth_e6",
+            "type": "u64"
+          },
+          {
+            "name": "impact_bps",
+            "type": "u16"
+          },
+          {
+            "name": "conc_top10_bps",
+            "type": "u16"
+          },
+          {
+            "name": "vol_bps",
+            "type": "u16"
+          },
+          {
+            "name": "pools_counted",
+            "type": "u8"
+          },
+          {
+            "name": "observed_slot",
+            "type": "u64"
+          },
+          {
+            "name": "evidence_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SnapshotPublished",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "u64"
+          },
+          {
+            "name": "price_e12",
+            "type": "u64"
+          },
+          {
+            "name": "depth_e6",
+            "type": "u64"
+          },
+          {
+            "name": "conc_top10_bps",
+            "type": "u16"
+          },
+          {
+            "name": "evidence_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "signers_bitmap",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

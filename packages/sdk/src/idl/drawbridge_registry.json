@@ -1,0 +1,636 @@
+{
+  "address": "89bzk5ZSB6FGhJkGabYkT3ducVBf8UP1NvmdFBPDVM3",
+  "metadata": {
+    "name": "drawbridge_registry",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "begin_deregister",
+      "docs": [
+        "Stops the attestor counting at once; the stake stays slashable until the cooldown ends."
+      ],
+      "discriminator": [
+        238,
+        194,
+        44,
+        16,
+        98,
+        136,
+        223,
+        32
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "registry",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "attestor",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "finish_deregister",
+      "discriminator": [
+        87,
+        90,
+        161,
+        81,
+        187,
+        211,
+        48,
+        98
+      ],
+      "accounts": [
+        {
+          "name": "attestor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "registry",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_registry",
+      "discriminator": [
+        131,
+        22,
+        4,
+        103,
+        24,
+        94,
+        163,
+        239
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "threshold",
+          "type": "u8"
+        },
+        {
+          "name": "min_stake",
+          "type": "u64"
+        },
+        {
+          "name": "cooldown_slots",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "register_attestor",
+      "discriminator": [
+        68,
+        201,
+        86,
+        244,
+        51,
+        113,
+        15,
+        94
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "registry"
+          ]
+        },
+        {
+          "name": "attestor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "stake",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_threshold",
+      "discriminator": [
+        155,
+        53,
+        245,
+        104,
+        116,
+        169,
+        239,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "registry"
+          ]
+        },
+        {
+          "name": "registry",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "threshold",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "slash_equivocation",
+      "docs": [
+        "Expects the two conflicting Ed25519 verifications earlier in this transaction."
+      ],
+      "discriminator": [
+        20,
+        87,
+        239,
+        196,
+        234,
+        109,
+        43,
+        138
+      ],
+      "accounts": [
+        {
+          "name": "reporter",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "registry",
+          "writable": true
+        },
+        {
+          "name": "treasury",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "registry"
+              }
+            ]
+          }
+        },
+        {
+          "name": "instructions",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Registry",
+      "discriminator": [
+        47,
+        174,
+        110,
+        246,
+        184,
+        182,
+        252,
+        218
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AttestorExiting",
+      "discriminator": [
+        221,
+        28,
+        122,
+        247,
+        172,
+        145,
+        126,
+        231
+      ]
+    },
+    {
+      "name": "AttestorRegistered",
+      "discriminator": [
+        142,
+        114,
+        59,
+        201,
+        93,
+        183,
+        89,
+        183
+      ]
+    },
+    {
+      "name": "AttestorRemoved",
+      "discriminator": [
+        218,
+        38,
+        123,
+        147,
+        75,
+        134,
+        201,
+        125
+      ]
+    },
+    {
+      "name": "AttestorSlashed",
+      "discriminator": [
+        136,
+        62,
+        49,
+        9,
+        101,
+        10,
+        57,
+        192
+      ]
+    },
+    {
+      "name": "RegistryInitialized",
+      "discriminator": [
+        144,
+        138,
+        62,
+        105,
+        58,
+        38,
+        100,
+        177
+      ]
+    },
+    {
+      "name": "ThresholdChanged",
+      "discriminator": [
+        212,
+        208,
+        6,
+        73,
+        92,
+        65,
+        97,
+        229
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "BadThreshold",
+      "msg": "threshold must be between 1 and 8"
+    },
+    {
+      "code": 6001,
+      "name": "StakeTooLow",
+      "msg": "stake is below the registry minimum"
+    },
+    {
+      "code": 6002,
+      "name": "RegistryFull",
+      "msg": "registry is full"
+    },
+    {
+      "code": 6003,
+      "name": "AlreadyRegistered",
+      "msg": "attestor is already registered"
+    },
+    {
+      "code": 6004,
+      "name": "Unauthorized",
+      "msg": "not authorised"
+    },
+    {
+      "code": 6005,
+      "name": "UnknownAttestor",
+      "msg": "unknown attestor"
+    },
+    {
+      "code": 6006,
+      "name": "NotActive",
+      "msg": "attestor is not active"
+    },
+    {
+      "code": 6007,
+      "name": "NotExiting",
+      "msg": "attestor is not exiting"
+    },
+    {
+      "code": 6008,
+      "name": "CooldownRunning",
+      "msg": "cooldown still running"
+    },
+    {
+      "code": 6009,
+      "name": "BadSignatureInstruction",
+      "msg": "malformed Ed25519 instruction"
+    },
+    {
+      "code": 6010,
+      "name": "NeedTwoProofs",
+      "msg": "exactly two Ed25519 proofs are required"
+    },
+    {
+      "code": 6011,
+      "name": "DifferentSigners",
+      "msg": "proofs are signed by different keys"
+    },
+    {
+      "code": 6012,
+      "name": "NotEquivocation",
+      "msg": "messages do not conflict"
+    },
+    {
+      "code": 6013,
+      "name": "AlreadySlashed",
+      "msg": "attestor has nothing left to slash"
+    }
+  ],
+  "types": [
+    {
+      "name": "Attestor",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "key",
+            "type": "pubkey"
+          },
+          {
+            "name": "stake",
+            "type": "u64"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "slashed",
+            "type": "bool"
+          },
+          {
+            "name": "since_slot",
+            "type": "u64"
+          },
+          {
+            "name": "exit_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttestorExiting",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "attestor",
+            "type": "pubkey"
+          },
+          {
+            "name": "exit_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttestorRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "attestor",
+            "type": "pubkey"
+          },
+          {
+            "name": "stake",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttestorRemoved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "attestor",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttestorSlashed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "attestor",
+            "type": "pubkey"
+          },
+          {
+            "name": "stake",
+            "type": "u64"
+          },
+          {
+            "name": "bounty",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Registry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "threshold",
+            "type": "u8"
+          },
+          {
+            "name": "min_stake",
+            "type": "u64"
+          },
+          {
+            "name": "cooldown_slots",
+            "type": "u64"
+          },
+          {
+            "name": "attestors",
+            "type": {
+              "vec": {
+                "defined": {
+                  "name": "Attestor"
+                }
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RegistryInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "threshold",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ThresholdChanged",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "threshold",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
