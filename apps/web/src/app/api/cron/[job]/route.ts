@@ -1,6 +1,7 @@
 /**
- * For hosts that cannot keep a process running: an outside scheduler calls
- * /api/cron/attest and /api/cron/keep. Off unless CRON_SECRET is set.
+ * For hosts that cannot keep a process running: an outside scheduler calls /api/cron/attest, which
+ * attests and then runs the keeper. /api/cron/keep runs the keeper alone, if wanted more often.
+ * Off unless CRON_SECRET is set.
  */
 import { createAttestor } from "@drawbridge/attestor/cycle";
 import { createKeeper } from "@drawbridge/keeper/pass";
@@ -11,24 +12,26 @@ import { after } from "next/server";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
-const JOBS = {
-  attest: async () => {
-    const attestor = await createAttestor();
-    try {
-      await attestor.cycle();
-    } finally {
-      await attestor.close();
-    }
-  },
-  keep: async () => {
-    const keeper = await createKeeper();
-    try {
-      await keeper.pass();
-    } finally {
-      await keeper.close();
-    }
-  },
-} as const;
+async function keep() {
+  const keeper = await createKeeper();
+  try {
+    await keeper.pass();
+  } finally {
+    await keeper.close();
+  }
+}
+
+async function attest() {
+  const attestor = await createAttestor();
+  try {
+    await attestor.cycle();
+  } finally {
+    await attestor.close();
+  }
+  await keep();
+}
+
+const JOBS = { attest, keep } as const;
 
 const running = new Set<string>();
 const digest = (s: string) => createHash("sha256").update(s).digest();

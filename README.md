@@ -130,8 +130,8 @@ by calling two routes that are off unless `CRON_SECRET` is set.
    sets `DATABASE_URL`.
 2. Run `node scripts/vercel-env.mjs` and paste `secrets/vercel.env` into the project's environment
    variables.
-3. In a scheduler such as cron-job.org, call `/api/cron/attest` and `/api/cron/keep` every 8 minutes
-   with the header `Authorization: Bearer <CRON_SECRET>`. Snapshots expire after about 10 minutes, and
+3. In a scheduler such as cron-job.org, call `/api/cron/attest` every 8 minutes (it runs the keeper
+   too) with the header `Authorization: Bearer <CRON_SECRET>`. Snapshots expire after about 10 minutes, and
    a shorter interval would use up the free plan's monthly CPU allowance in under a month.
 
 The host then holds the CoinGecko key and the signing keys, which is acceptable for a devnet demo and

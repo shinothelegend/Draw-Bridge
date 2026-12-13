@@ -4,7 +4,7 @@ Live site: https://draw-bridge-three.vercel.app
 
 ## Before you press record
 
-1. Both cron-job.org jobs are saved. The top bar says "Attested" with a time under 8 minutes.
+1. The cron-job.org job is saved. The top bar says "Attested" with a time under 8 minutes.
 2. Phantom is set to **devnet** and holds a little devnet SOL for fees (https://faucet.solana.com).
 3. You have done one deposit and one redeem request, so nothing is new to you on camera.
 4. Browser at 100% zoom, full screen, bookmarks bar hidden. No settings files or keys on screen.
