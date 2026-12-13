@@ -4,7 +4,7 @@
 secrets/
 *keypair*.json
 id.json
-evidence/
+/evidence/
 node_modules/
 .next/
 dist/
