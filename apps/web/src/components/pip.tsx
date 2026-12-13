@@ -139,6 +139,8 @@ export function Pip() {
   }
 
   const frame = act ?? look;
+  // Inner pages run their cards to the edge, so he stands smaller there.
+  const small = path !== "/";
   const tip = tips[at.tip % tips.length]!;
   return (
     <aside aria-label="Guide" className="pointer-events-none fixed right-2 bottom-[calc(var(--foot)+0.25rem)] z-40 flex items-end justify-end gap-1">
@@ -148,7 +150,7 @@ export function Pip() {
           onPointerEnter={() => clearTimeout(closing.current)}
           onPointerLeave={closeLater}
           onFocus={() => clearTimeout(closing.current)}
-          className="plate pop pointer-events-auto mb-10 w-60 p-4 text-sm max-sm:w-52 max-sm:p-3 sm:mb-16"
+          className={clsx("plate pop pointer-events-auto mb-10 w-60 p-4 text-sm max-sm:w-52 max-sm:p-3", !small && "sm:mb-16")}
         >
           <p aria-live="polite">{tip}</p>
           <div className="mt-2 flex gap-4">
@@ -175,7 +177,7 @@ export function Pip() {
         type="button"
         aria-label={open ? "Pip, close the tip" : "Pip, show a tip"}
         aria-expanded={open}
-        className={clsx("pip-sprite bob pointer-events-auto size-16 shrink-0 cursor-pointer sm:size-28 lg:size-36")}
+        className={clsx("pip-sprite bob pointer-events-auto size-16 shrink-0 cursor-pointer", small ? "sm:size-20" : "sm:size-28 lg:size-36")}
         style={{ backgroundPosition: `${((frame % COLS) / (COLS - 1)) * 100}% ${(Math.floor(frame / COLS) / 3) * 100}%` }}
         onClick={() => {
           setOpen(!open);
