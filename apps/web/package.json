@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@drawbridge/attestor": "workspace:*",
     "@drawbridge/core": "workspace:*",
+    "@drawbridge/keeper": "workspace:*",
     "@drawbridge/runtime": "workspace:*",
     "@drawbridge/sdk": "workspace:*",
     "@solana/spl-token": "^0.4.15",

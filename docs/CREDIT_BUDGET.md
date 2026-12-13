@@ -28,4 +28,8 @@ If usage runs high, raise `ATTEST_INTERVAL_S`, keeping it under the 1,500-slot s
 
 ## Measured
 
-No figures yet. The client counts requests and the attestor stores the count each cycle.
+From the attestor's own count on 13 Dec 2026, with 8 tokens: 34 requests for a cycle that also
+refreshed holders and candles, 24 for a cycle that did not.
+
+On a hosted schedule of one cycle every 8 minutes this works out to about 5,100 requests a day, or
+154,000 in 30 days (31% of the plan).

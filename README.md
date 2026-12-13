@@ -108,6 +108,22 @@ Deploying your own copy to devnet: run `anchor keys sync`, `anchor build`,
 test mints, pools and a vault, and writes `config/cluster.devnet.json`), then `pnpm keeper:dev`.
 `docker compose up` runs the web app, attestor and keeper with Postgres.
 
+## Hosting on Vercel
+
+Vercel runs no long-running processes, so an outside scheduler does the attestor's and keeper's work
+by calling two routes that are off unless `CRON_SECRET` is set.
+
+1. Import the repository with **Root Directory** `apps/web`, and add a Postgres database (Neon), which
+   sets `DATABASE_URL`.
+2. Run `node scripts/vercel-env.mjs` and paste `secrets/vercel.env` into the project's environment
+   variables.
+3. In a scheduler such as cron-job.org, call `/api/cron/attest` and `/api/cron/keep` every 8 minutes
+   with the header `Authorization: Bearer <CRON_SECRET>`. Snapshots expire after about 10 minutes, and
+   a shorter interval would use up the free plan's monthly CPU allowance in under a month.
+
+The host then holds the CoinGecko key and the signing keys, which is acceptable for a devnet demo and
+not for real funds.
+
 ## Limits
 
 - Depth is an estimate and does not guarantee a fill.

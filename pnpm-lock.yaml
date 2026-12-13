@@ -176,9 +176,15 @@ importers:
 
   apps/web:
     dependencies:
+      '@drawbridge/attestor':
+        specifier: workspace:*
+        version: link:../../services/attestor
       '@drawbridge/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@drawbridge/keeper':
+        specifier: workspace:*
+        version: link:../../services/keeper
       '@drawbridge/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
