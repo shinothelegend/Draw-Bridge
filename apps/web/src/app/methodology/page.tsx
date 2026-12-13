@@ -25,7 +25,7 @@ export default function MethodologyPage() {
   const vectors = vectorCount();
   const i = depth.impactBps;
   return (
-    <div className="max-w-3xl">
+    <div>
       <h1 className="text-3xl">
         How it is <Accent>measured</Accent>
       </h1>
@@ -33,18 +33,36 @@ export default function MethodologyPage() {
         Every constant on this page is read from the file the attestors use. They are assumptions, not fitted results.
       </p>
 
+      <div className="grid gap-x-10 *:min-w-0 lg:grid-cols-2">
+      <div>
       <Section title="Depth of one pool">
         <Formula>{`depth = R × i / (1 − i)
 
-R  value of the other asset in the pool, never more than half of total reserves
+R  value of the other asset in the pool,
+   never more than half of total reserves
 i  price impact tolerated: ${pct(i, 0)}`}</Formula>
         <p className="mt-3 text-ink-2">
           This is the constant-product result for how much can be sold before the price has moved by i. Reserves are used, not volume: volume can be manufactured and says nothing about what a sale would meet.
         </p>
       </Section>
 
+      <Section title="Same arithmetic in two places">
+        <p className="text-ink-2">
+          The browser and the attestors run the TypeScript engine; the programs run Rust.
+          {vectors !== null && (
+            <>
+              {" "}
+              The test suite checks that they agree exactly on <span className="num">{vectors.toLocaleString("en-US")}</span> generated cases.
+            </>
+          )}
+        </p>
+      </Section>
+      </div>
+      <div>
       <Section title="Depth of a token">
-        <Formula>{`exit depth = concentration factor × Σ pools ( depth × age factor × venue factor )`}</Formula>
+        <Formula>{`exit depth = concentration factor
+           × Σ pools ( depth × age factor
+                       × venue factor )`}</Formula>
         <div className="scroll-x mt-4">
         <table className="table mt-4 text-sm [&_td]:break-words [&_td]:whitespace-normal">
           <thead>
@@ -86,29 +104,24 @@ i  price impact tolerated: ${pct(i, 0)}`}</Formula>
         </div>
       </Section>
 
+      </div>
+      </div>
+
       <Section title="What the vault does with it">
+        <div className="grid items-center gap-x-10 gap-y-3 *:min-w-0 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Formula>{`cap           = min( max NAV share × NAV , k × exit depth )
 value at exit = spot × H / (H + spot),   H = depth × (1 − i) / i
 Exit-NAV      = USDC + Σ value at exit
 shares minted = deposit ÷ spot NAV per share
-epoch payout  = requested shares × Exit-NAV ÷ supply, limited to USDC above the floor`}</Formula>
-        <p className="mt-3 text-ink-2">
+epoch payout  = requested shares × Exit-NAV ÷ supply,
+                limited to USDC above the floor`}</Formula>
+        <p className="text-ink-2">
           A lower depth applies at once. A higher one ramps in, so adding liquidity for a few minutes does not raise a cap. A snapshot past the vault’s age limit counts as no depth: the vault stops buying and settling, and may only reduce.
         </p>
+        </div>
       </Section>
 
-      <Section title="Same arithmetic in two places">
-        <p className="text-ink-2">
-          The browser and the attestors run the TypeScript engine; the programs run Rust.
-          {vectors !== null && (
-            <>
-              {" "}
-              The test suite checks that they agree exactly on <span className="num">{vectors.toLocaleString("en-US")}</span> generated cases.
-            </>
-          )}
-        </p>
-      </Section>
-
+      <div className="grid gap-x-10 *:min-w-0 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <Section title="Threats" id="threats">
         <div className="scroll-x mt-4">
         <table className="table text-sm [&_td]:whitespace-normal">
@@ -148,6 +161,7 @@ epoch payout  = requested shares × Exit-NAV ÷ supply, limited to USDC above th
           <li>The programs have not been audited.</li>
         </ul>
       </Section>
+      </div>
     </div>
   );
 }

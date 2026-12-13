@@ -21,12 +21,14 @@ export default function AboutPage() {
   const d = deployment();
   const repo = process.env.NEXT_PUBLIC_REPO_URL;
   return (
-    <div className="max-w-3xl">
+    <div>
       <h1 className="text-3xl">
         About <Accent>Drawbridge</Accent>
       </h1>
       <p className="mt-2 text-ink-2">Built for the Long Tail hackathon, trading and financial markets track.</p>
 
+      <div className="grid gap-x-10 *:min-w-0 lg:grid-cols-2">
+      <div>
       <Section title="The path of a number">
         <ol>
           {FLOW.map(([name, does, where], i) => (
@@ -46,6 +48,8 @@ export default function AboutPage() {
         </ol>
       </Section>
 
+      </div>
+      <div>
       <Section title={`Program addresses, ${d.cluster}`}>
         {!d.deployed && <p className="plate mb-3 p-3 text-ink-2">These are the declared addresses. Nothing is deployed to {d.cluster} yet.</p>}
         <dl>
@@ -73,6 +77,8 @@ export default function AboutPage() {
           </p>
         )}
       </Section>
+      </div>
+      </div>
     </div>
   );
 }
