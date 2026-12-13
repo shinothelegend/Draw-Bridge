@@ -2,7 +2,7 @@
  * Renders the mascot sprite sheets, the bridge frames and the island into apps/web/public/art/.
  *
  *   node scripts/art/render.mjs            everything
- *   node scripts/art/render.mjs guide walk bridge island   only the named sets
+ *   node scripts/art/render.mjs guide walk surf bridge island   only the named sets
  *   node scripts/art/render.mjs --preview  two small stills into data/art-preview/
  */
 import { mkdirSync } from "node:fs";
@@ -18,13 +18,17 @@ import { contact, pip } from "./pip.mjs";
 const PIP_CAMERA = { eye: [0, 0.75, 6.6], target: [0, 0.01, 0], fov: 18.6 };
 // Roomier than the guide's, so the hat stays in frame as the walker bobs. See FEET in crossing.ts.
 const WALK_CAMERA = { eye: [0, 0.82, 6.6], target: [0, 0.08, 0], fov: 20 };
+// Wider still, for the board and the outstretched wings.
+const SURF_CAMERA = { eye: [0, 1.2, 6.6], target: [0, -0.04, 0], fov: 22.5 };
 // bridge.tsx projects the walkers with the same camera: change both together.
 const BRIDGE_CAMERA = { eye: [0, 4.4, 11.2], target: [0, 0.5, 0], fov: 27 };
 const ISLAND_CAMERA = { eye: [0, 3.6, 10], target: [0.1, 1.05, 0], fov: 29 };
-const CAMERAS = { pip: PIP_CAMERA, walk: WALK_CAMERA, bridge: BRIDGE_CAMERA, island: ISLAND_CAMERA };
+const CAMERAS = { pip: PIP_CAMERA, walk: WALK_CAMERA, surf: SURF_CAMERA, bridge: BRIDGE_CAMERA, island: ISLAND_CAMERA };
 
 function sceneFor(job) {
   if (job.kind === "pip" || job.kind === "walk") return { ...pip(job.pose), miss: contact, bound: [0, 0, 0, 1.45], steps: 90 };
+  // A surfer is over water, so it casts no shadow of its own.
+  if (job.kind === "surf") return { ...pip(job.pose), bound: [0, 0, 0, 1.5], steps: 110 };
   if (job.kind === "island") return { ...island(job.pose), bound: [0.1, 1, 0, 3.6], steps: 170 };
   return { ...bridge(job.pose), bound: [0, 0.5, 0, 5.4], steps: 150 };
 }
@@ -121,6 +125,13 @@ async function main() {
     const poses = Array.from({ length: 12 }, (_, i) => ({ turn: 66, walk: i / 12 }));
     const cells = await renderAll(poses.map((pose) => ({ kind: "walk", pose, width: 256, height: 256, samples: 3 })));
     await sheet("pip-walk.webp", cells, 6, 256);
+  }
+
+  // The page transition: balancing on a board, wings beating out of step.
+  if (wanted("surf")) {
+    const poses = [[-68, -108], [-88, -92], [-106, -70], [-86, -90]].map(([left, right]) => ({ turn: 20, eyes: "happy", mouth: true, board: true, left, right }));
+    const cells = await renderAll(poses.map((pose) => ({ kind: "surf", pose, width: 384, height: 384, samples: 3 })));
+    await sheet("pip-surf.webp", cells, 4, 384);
   }
 
   if (wanted("bridge")) {

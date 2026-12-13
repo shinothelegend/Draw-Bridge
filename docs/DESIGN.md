@@ -78,8 +78,10 @@ Both are rendered by `scripts/art/` (a signed-distance ray marcher written for t
 The owner asked for these on top of the second pass, keeping the rest as it was:
 
 - **A sharp scene.** Sun, clouds and sea have clean edges; no soft blobs. A palm island sits lower left
-  and below every footer the shore carries four short answers for a depositor, between the
-  island and Pip.
+  the credit bar sits at the very bottom with the island and Pip resting on it, and the home page
+  alone carries four short answers for a depositor between them.
+- **Between pages.** Pip surfs a wave across the screen; the next page loads under it. No wave under
+  reduced motion.
 - **The crossing.** The bridge closes as the page arrives and three Pips walk across it in an endless
   line. The owner chose this over a bridge angle that follows the state: the state is shown by the tag
   and sentence under the picture, never by the drawing.

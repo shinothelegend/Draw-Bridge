@@ -132,7 +132,7 @@ export function Pip() {
   if (state === "server") return null;
   if (state === "hidden") {
     return (
-      <button type="button" className="btn fixed right-3 bottom-3 z-40 text-sm" onClick={() => write("shown")}>
+      <button type="button" className="btn fixed right-3 bottom-[calc(var(--foot)+0.5rem)] z-40 text-sm" onClick={() => write("shown")}>
         Ask Pip
       </button>
     );
@@ -141,7 +141,7 @@ export function Pip() {
   const frame = act ?? look;
   const tip = tips[at.tip % tips.length]!;
   return (
-    <aside aria-label="Guide" className="pointer-events-none fixed right-2 bottom-2 z-40 flex items-end justify-end gap-1">
+    <aside aria-label="Guide" className="pointer-events-none fixed right-2 bottom-[calc(var(--foot)+0.25rem)] z-40 flex items-end justify-end gap-1">
       {open && (
         <div
           key={tip}

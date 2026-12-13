@@ -15,13 +15,14 @@ const PIVOT = 0.22; // neck height the head turns about
 /**
  * pose: { yaw, pitch (degrees), eyes: "open"|"shut"|"happy", brows: boolean, mouth: boolean,
  *         left: degrees, right: degrees (wing raise from hanging),
- *         turn: degrees the whole bird faces, walk: 0..1 through one stride of both feet }
+ *         turn: degrees the whole bird faces, walk: 0..1 through one stride of both feet,
+ *         board: boolean, a surfboard under the feet, lying across the picture }
  */
 // How far a foot reaches ahead of and behind the hip. crossing.ts moves the bird to match.
 export const REACH = 0.26;
 
 export function pip(pose = {}) {
-  const { yaw = 0, pitch = 0, eyes = "open", brows = false, mouth = false, turn = 0, walk = null } = pose;
+  const { yaw = 0, pitch = 0, eyes = "open", brows = false, mouth = false, turn = 0, walk = null, board = false } = pose;
   const beat = walk === null ? 0 : Math.sin(walk * Math.PI * 2);
   // A walking bird swings its wings in turn.
   const { left = 14 + 24 * Math.max(0, beat), right = 14 + 24 * Math.max(0, -beat) } = pose;
@@ -59,6 +60,8 @@ export function pip(pose = {}) {
 
   function map(wx0, wy0, wz0) {
     best = 1e9;
+    // The board keeps to the direction of travel however the bird turns; its ends curl up.
+    if (board) add(ellipsoid(wx0, wy0 + 1.01 - 0.09 * wx0 * wx0, wz0 - 0.08, 0.98, 0.07, 0.36), "board");
     // World to the bird: face the chosen way, then rock the body (the feet stay put).
     const fx = wx0 * ct - wz0 * st;
     const fz = wx0 * st + wz0 * ct;
@@ -164,6 +167,8 @@ export function pip(pose = {}) {
         const color = stripe < 0.49 ? rgb(SLATE) : stripe < 0.53 ? rgb(YELLOW) : rgb(CORAL);
         return { color, spec: 0.55, shine: 42 };
       }
+      case "board":
+        return { color: rgb(Math.abs(z - 0.08) < 0.08 ? CORAL : Math.abs(x) > 0.78 ? NAVY : YELLOW), spec: 0.6, shine: 36 };
       case "hat":
         return { color: hy > 0.565 && hy < 0.625 ? rgb(CORAL) : rgb(YELLOW), spec: 0.6, shine: 36 };
       case "wing":

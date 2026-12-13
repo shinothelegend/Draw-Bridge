@@ -8,6 +8,7 @@ import { Header } from "@/components/header";
 import { Pip } from "@/components/pip";
 import { Scene } from "@/components/scene";
 import { Shore } from "@/components/shore";
+import { Surf } from "@/components/surf";
 import { Providers } from "@/components/wallet";
 import { deployment } from "@/lib/server/data";
 import "./globals.css";
@@ -38,10 +39,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <footer>
-            <div className="page">
-              <div className="plate flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+            {/* The water: the island, Pip and, on the home page, what a depositor should know. */}
+            <Shore />
+            <div className="foot">
+              <div className="page flex flex-wrap items-center justify-between gap-x-6">
                 <Attribution />
-                <p className="max-w-xl text-sm text-ink-3">
+                <p className="text-sm text-ink-3">
                   Devnet test tokens mirror mainnet market data. Attestors are run by the team.{" "}
                   <Link className="link" href="/methodology#limits">
                     Limits
@@ -49,12 +52,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 </p>
               </div>
             </div>
-            {/* The water below: reading between the island and Pip. */}
-            <div className="shore">
-              <Shore />
-            </div>
           </footer>
           <Pip />
+          <Surf />
           <Cursor />
         </Providers>
       </body>

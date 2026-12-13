@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Accent } from "./accent";
 import { Pop } from "./pop";
 
@@ -11,24 +14,28 @@ const ANSWERS = [
 ] as const;
 
 export function Shore() {
+  // Said once, on the home page; elsewhere the water is left to the island and Pip.
+  if (usePathname() !== "/") return <div className="shore-empty" />;
   return (
-    <Pop className="w-full">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-2xl">
-          Before you <Accent>deposit</Accent>
-        </h2>
-        <Link className="link text-lg" href="/methodology">
-          How it is measured
-        </Link>
-      </div>
-      <dl className="grid gap-4 md:grid-cols-2">
-        {ANSWERS.map(([question, answer]) => (
-          <div key={question} className="plate p-5">
-            <dt className="font-display text-lg font-bold">{question}</dt>
-            <dd className="mt-1.5 text-base text-ink-2">{answer}</dd>
-          </div>
-        ))}
-      </dl>
-    </Pop>
+    <div className="shore">
+      <Pop className="w-full">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl">
+            Before you <Accent>deposit</Accent>
+          </h2>
+          <Link className="link text-lg" href="/methodology">
+            How it is measured
+          </Link>
+        </div>
+        <dl className="grid gap-4 md:grid-cols-2">
+          {ANSWERS.map(([question, answer]) => (
+            <div key={question} className="plate p-5">
+              <dt className="font-display text-lg font-bold">{question}</dt>
+              <dd className="mt-1.5 text-base text-ink-2">{answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </Pop>
+    </div>
   );
 }

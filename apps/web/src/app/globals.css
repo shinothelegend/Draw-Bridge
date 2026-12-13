@@ -42,6 +42,23 @@
 
 :root {
   --island: clamp(11rem, min(18vw, 30vh), 30rem);
+  /* Height of the credit bar at the very bottom. The island and Pip rest on top of it. */
+  --foot: 9.5rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --foot: 7rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --foot: 5rem;
+  }
+}
+@media (min-width: 80rem) {
+  :root {
+    --foot: 4rem;
+  }
 }
 html {
   /* Everything is sized in rem, so the whole interface grows with the screen. */
@@ -342,7 +359,7 @@ p {
 .island {
   position: absolute;
   left: 0.5vw;
-  bottom: 1vh;
+  bottom: calc(var(--foot) + 0.25rem);
   width: var(--island);
   aspect-ratio: 960 / 800;
 }
@@ -360,17 +377,32 @@ p {
   transform-origin: 71.2% 32.1%;
 }
 
-/* Stacked on narrow screens, the island sits under the reading; on wide ones, beside it. */
+/* The credit bar, full width at the very bottom of every page. */
+.foot {
+  display: flex;
+  align-items: center;
+  min-height: var(--foot);
+  padding-block: 0.25rem;
+  background: rgb(255 255 255 / 0.74);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid rgb(255 255 255 / 0.9);
+}
+
+/* Room above the bar for the island and Pip. On the home page the reading sits between them. */
+.shore-empty {
+  height: calc(var(--island) * 0.85);
+}
 .shore {
   display: flex;
   align-items: center;
-  padding: 3rem 1rem calc(var(--island) * 0.85 + 2rem);
+  padding: 1rem 1rem calc(var(--island) * 0.85 + 1rem);
 }
 @media (min-width: 64rem) {
   .shore {
-    min-height: calc(var(--island) * 0.85 + 3rem);
+    min-height: calc(var(--island) * 0.85);
     /* The right side keeps room for Pip and an open tip. */
-    padding: 2.5rem min(25rem, 23vw) 2rem calc(var(--island) + 2.5vw);
+    padding: 1rem min(25rem, 23vw) 1.5rem calc(var(--island) + 2.5vw);
   }
 }
 
@@ -399,6 +431,102 @@ p {
   background-size: 600% 200%;
   background-repeat: no-repeat;
   will-change: transform;
+}
+
+/* Between pages: a wave crosses the screen with Pip riding it. */
+.surf {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+  pointer-events: none;
+}
+.surf-water {
+  position: absolute;
+  top: 0;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+}
+.surf-rider {
+  --w: clamp(14rem, 46vmin, 30rem);
+  position: absolute;
+  top: calc(50% - var(--w) / 2);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  aspect-ratio: 1;
+}
+.surf-balance {
+  position: absolute;
+  inset: 0;
+}
+.surf-pip {
+  position: absolute;
+  inset: 0;
+  background: url("/art/pip-surf.webp") 0 0 / 400% 100% no-repeat;
+}
+.surf-crest {
+  position: absolute;
+  top: 80%;
+  left: -20%;
+  width: 140%;
+}
+.surf[data-phase="in"] .surf-water {
+  animation: surf-in 460ms cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+.surf[data-phase="in"] .surf-behind {
+  animation-duration: 340ms;
+}
+.surf[data-phase="in"] .surf-rider {
+  animation: ride-in 460ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+.surf[data-phase="out"] .surf-water {
+  animation: surf-out 540ms cubic-bezier(0.55, 0, 0.5, 1) both;
+}
+.surf[data-phase="out"] .surf-behind {
+  animation-duration: 640ms;
+}
+.surf[data-phase="out"] .surf-rider {
+  animation: ride-out 540ms cubic-bezier(0.55, 0, 0.6, 1) both;
+}
+.surf-balance {
+  animation: balance 520ms ease-in-out infinite alternate;
+}
+.surf-pip {
+  animation: surf-frames 480ms steps(4) infinite;
+}
+@keyframes surf-in {
+  from {
+    transform: translateX(-101%);
+  }
+}
+@keyframes surf-out {
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes ride-in {
+  from {
+    transform: translate3d(-75vw, 8vh, 0) rotate(-16deg);
+  }
+}
+@keyframes ride-out {
+  to {
+    transform: translate3d(80vw, -6vh, 0) rotate(14deg);
+  }
+}
+@keyframes balance {
+  from {
+    transform: translateY(0.5rem) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-0.5rem) rotate(3deg);
+  }
+}
+@keyframes surf-frames {
+  to {
+    background-position: 133.333% 0;
+  }
 }
 
 /* Custom cursor: a dot that tracks exactly and a glass ring that follows on a spring. */
