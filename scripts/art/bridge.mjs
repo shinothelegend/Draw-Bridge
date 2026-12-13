@@ -33,6 +33,9 @@ export function bridge({ angle = 0, gate = false, front = false } = {}) {
       }
       add(cone(ax, y, z, 1.95, 0.2, 0.68, 1.95, 0.72, 0.68, 0.024), "iron");
       add(sphere(ax - 1.95, y - 0.8, z - 0.68, 0.082), "lamp");
+      // The near pivot wheel also stands in front of whoever walks past it.
+      const hub = len(ax - PIVOT_X, y - DECK);
+      add(Math.max(Math.abs(hub - 0.15) - 0.045, Math.abs(z - 0.66) - 0.045) - 0.008, "brass");
       return best;
     }
 

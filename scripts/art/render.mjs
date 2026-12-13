@@ -16,13 +16,15 @@ import { renderRows } from "./lib.mjs";
 import { contact, pip } from "./pip.mjs";
 
 const PIP_CAMERA = { eye: [0, 0.75, 6.6], target: [0, 0.01, 0], fov: 18.6 };
+// Roomier than the guide's, so the hat stays in frame as the walker bobs. See FEET in crossing.ts.
+const WALK_CAMERA = { eye: [0, 0.82, 6.6], target: [0, 0.08, 0], fov: 20 };
 // bridge.tsx projects the walkers with the same camera: change both together.
 const BRIDGE_CAMERA = { eye: [0, 4.4, 11.2], target: [0, 0.5, 0], fov: 27 };
 const ISLAND_CAMERA = { eye: [0, 3.6, 10], target: [0.1, 1.05, 0], fov: 29 };
-const CAMERAS = { pip: PIP_CAMERA, bridge: BRIDGE_CAMERA, island: ISLAND_CAMERA };
+const CAMERAS = { pip: PIP_CAMERA, walk: WALK_CAMERA, bridge: BRIDGE_CAMERA, island: ISLAND_CAMERA };
 
 function sceneFor(job) {
-  if (job.kind === "pip") return { ...pip(job.pose), miss: job.airborne ? undefined : contact, bound: [0, 0, 0, 1.45], steps: 90 };
+  if (job.kind === "pip" || job.kind === "walk") return { ...pip(job.pose), miss: contact, bound: [0, 0, 0, 1.45], steps: 90 };
   if (job.kind === "island") return { ...island(job.pose), bound: [0.1, 1, 0, 3.6], steps: 170 };
   return { ...bridge(job.pose), bound: [0, 0.5, 0, 5.4], steps: 150 };
 }
@@ -114,26 +116,21 @@ async function main() {
     await sheet("pip.webp", cells, 7, SIZE);
   }
 
-  // The crossing: eight steps of a walk, then crouch, leap, glide and land.
+  // The crossing: one full stride of the walk, seen three-quarters on.
   if (wanted("walk")) {
-    const turn = 66;
-    const poses = [
-      ...Array.from({ length: 8 }, (_, i) => ({ turn, gait: (i / 8) * Math.PI * 2 })),
-      { turn, squash: 0.75, left: 42, right: 42 },
-      { turn, tuck: 0.5, left: 128, right: 128, eyes: "happy", mouth: true, pitch: -8 },
-      { turn, tuck: 1, left: 98, right: 98, eyes: "happy" },
-      { turn, squash: 1, left: 66, right: 66, eyes: "shut" },
-    ];
-    const cells = await renderAll(poses.map((pose, i) => ({ kind: "pip", pose, airborne: i === 9 || i === 10, width: 256, height: 256, samples: 3 })));
+    const poses = Array.from({ length: 12 }, (_, i) => ({ turn: 66, walk: i / 12 }));
+    const cells = await renderAll(poses.map((pose) => ({ kind: "walk", pose, width: 256, height: 256, samples: 3 })));
     await sheet("pip-walk.webp", cells, 6, 256);
   }
 
   if (wanted("bridge")) {
     const angles = [0, 9, 18, 27, 36, 45, 54, 62];
     const [W, H] = [1200, 640];
+    // The near railings are only needed with the deck down, which is when it is crossed.
     for (const front of [false, true]) {
-      const jobs = angles.map((angle) => ({ kind: "bridge", pose: { angle, gate: angle === 62, front }, width: W, height: H, samples: 2 }));
-      for (const [i, data] of (await renderAll(jobs)).entries()) await still(data, W, H, `bridge-${front ? "front-" : ""}${angles[i]}.webp`);
+      const shown = front ? [0] : angles;
+      const jobs = shown.map((angle) => ({ kind: "bridge", pose: { angle, gate: angle === 62, front }, width: W, height: H, samples: 2 }));
+      for (const [i, data] of (await renderAll(jobs)).entries()) await still(data, W, H, `bridge-${front ? "front-" : ""}${shown[i]}.webp`);
     }
     console.log(`bridge frames: ${angles.join(", ")}`);
   }

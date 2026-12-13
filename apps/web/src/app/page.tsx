@@ -42,7 +42,7 @@ async function reading() {
       line: `${deepest.symbol} can absorb ${usd(deepest.depthE6)} of selling before its price moves about ${pct(deepest.impactBps, 0)}.`,
     };
   }
-  return { vault, status: "Sealed" as TokenStatus, fill: null, line: "No measurement yet, so the bridge stays up." };
+  return { vault, status: "Sealed" as TokenStatus, fill: null, line: "No measurement yet, so buys stay off." };
 }
 
 const STAGES = [
@@ -58,7 +58,7 @@ export default async function Home() {
   const vault = live.vault;
   return (
     <>
-      <div className="grid items-center gap-8 lg:min-h-[calc(100svh-11.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:content-start lg:pt-6">
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-2">
         <div>
           <h1 className="text-4xl md:text-5xl xl:text-[5rem]">
             A vault is worth what it can <Accent>sell</Accent>
@@ -77,7 +77,7 @@ export default async function Home() {
         </div>
 
         <figure data-mood={live.status === "Raised" || live.status === "Sealed" ? "worried" : undefined}>
-          <Bridge status={live.status} label={`${live.line} State: ${live.status}.`} />
+          <Bridge label={`Pips crossing a drawbridge. ${live.line} State: ${live.status}.`} />
           <figcaption className="plate mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4">
             <StateTag status={live.status} />
             <span className="text-base font-semibold">{live.line}</span>

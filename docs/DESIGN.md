@@ -70,8 +70,8 @@ Both are rendered by `scripts/art/` (a signed-distance ray marcher written for t
 
 - Pip turns their head to follow the pointer (21 poses), blinks, waves when tapped and looks worried
   when a position is raised or sealed. The guide can be dismissed and stays dismissed.
-- The bridge is a toy-like diorama. Its leaves stand at the angle of the live state (open, capped,
-  raised, sealed) and lower or raise through eight rendered angles.
+- The bridge is a toy-like diorama. It arrives raised, closes through eight rendered angles and stays
+  down for the crossing. It is decoration and carries no data.
 
 ## Third pass (2026-12-13)
 
@@ -79,8 +79,9 @@ The owner asked for these on top of the second pass, keeping the rest as it was:
 
 - **A sharp scene.** Sun, clouds and sea have clean edges; no soft blobs. A palm island sits lower left
   and every page leaves shore below its footer.
-- **The crossing.** Three Pips walk the bridge in an endless line. While it is up they climb the leaf and
-  leap the gap, so the bridge keeps showing the true state.
+- **The crossing.** The bridge closes as the page arrives and three Pips walk across it in an endless
+  line. The owner chose this over a bridge angle that follows the state: the state is shown by the tag
+  and sentence under the picture, never by the drawing.
 - **Scale.** Root size grows with the window (16 to 20px), nothing is under 13px, and the landing hero
   fills the first screen.
 - **Motion.** A highlight slides from the current page button to the chosen one; pages and dialogs open
@@ -105,7 +106,7 @@ The owner asked for these on top of the second pass, keeping the rest as it was:
 
 | What | How | Reduced motion |
 |---|---|---|
-| Bridge | steps through rendered angles, 700ms | the final angle |
+| Bridge | closes once, 700ms, then Pips walk across | closed, one Pip standing |
 | Pip | head follow, blink, slow bob | still |
 | Scene | waves and clouds drift, 20 to 60s | still |
 | Gauge fill | scaleX from 0, 600ms | drawn full |

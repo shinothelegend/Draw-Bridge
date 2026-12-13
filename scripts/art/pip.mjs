@@ -15,25 +15,28 @@ const PIVOT = 0.22; // neck height the head turns about
 /**
  * pose: { yaw, pitch (degrees), eyes: "open"|"shut"|"happy", brows: boolean, mouth: boolean,
  *         left: degrees, right: degrees (wing raise from hanging),
- *         turn: degrees the whole bird faces, gait: walk-cycle phase in radians,
- *         tuck: 0..1 feet drawn up in a jump, squash: 0..1 crouch }
+ *         turn: degrees the whole bird faces, walk: 0..1 through one stride of both feet }
  */
+// How far a foot reaches ahead of and behind the hip. crossing.ts moves the bird to match.
+export const REACH = 0.26;
+
 export function pip(pose = {}) {
-  const { yaw = 0, pitch = 0, eyes = "open", brows = false, mouth = false, turn = 0, gait = null, tuck = 0, squash = 0 } = pose;
+  const { yaw = 0, pitch = 0, eyes = "open", brows = false, mouth = false, turn = 0, walk = null } = pose;
+  const beat = walk === null ? 0 : Math.sin(walk * Math.PI * 2);
   // A walking bird swings its wings in turn.
-  const swing = gait === null ? 0 : Math.sin(gait);
-  const { left = 14 + 26 * Math.max(0, swing), right = 14 + 26 * Math.max(0, -swing) } = pose;
+  const { left = 14 + 24 * Math.max(0, beat), right = 14 + 24 * Math.max(0, -beat) } = pose;
   const ct = Math.cos((turn * Math.PI) / 180), st = Math.sin((turn * Math.PI) / 180);
-  // Waddle: the body rocks over the standing foot and rises as the legs pass.
-  const roll = 0.11 * swing;
+  // Waddle: the body leans over whichever foot is planted and rises as the other passes it.
+  const roll = -0.1 * beat;
   const cr = Math.cos(roll), sr = Math.sin(roll);
-  const bob = gait === null ? 0 : 0.05 * Math.abs(Math.cos(gait));
-  // Each foot: how far forward and how high.
-  const step = [-1, 1].map((s) => {
-    if (tuck) return { fwd: -0.22 * tuck, lift: 0.15 * tuck };
-    if (gait === null) return { fwd: 0, lift: 0 };
-    const phase = gait + (s > 0 ? Math.PI : 0);
-    return { fwd: 0.2 * Math.sin(phase), lift: 0.11 * Math.max(0, Math.cos(phase)) };
+  const bob = 0.045 * Math.abs(beat);
+  // Each foot spends half the stride planted, sliding back at a steady rate, and half swinging forward.
+  const step = [0, 0.5].map((offset) => {
+    if (walk === null) return { fwd: 0, lift: 0 };
+    const phase = (walk + offset) % 1;
+    if (phase < 0.5) return { fwd: REACH * (1 - 4 * phase), lift: 0 };
+    const swing = (phase - 0.5) * 2;
+    return { fwd: REACH * (2 * smooth(0, 1, swing) - 1), lift: 0.13 * Math.sin(Math.PI * swing) };
   });
   const cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const cp = Math.cos((pitch * Math.PI) / 180), sp = Math.sin((pitch * Math.PI) / 180);
@@ -56,10 +59,10 @@ export function pip(pose = {}) {
 
   function map(wx0, wy0, wz0) {
     best = 1e9;
-    // World to the bird: face the chosen way, crouch, then rock the body (the feet stay put).
+    // World to the bird: face the chosen way, then rock the body (the feet stay put).
     const fx = wx0 * ct - wz0 * st;
     const fz = wx0 * st + wz0 * ct;
-    const fy = (wy0 + 0.92) / (1 - 0.2 * squash) - 0.92;
+    const fy = wy0;
     const x = fx * cr - (fy + 0.92) * sr;
     const y = fx * sr + (fy + 0.92) * cr - 0.92 - bob;
     const z = fz;
@@ -130,7 +133,7 @@ export function pip(pose = {}) {
     add(cylinder(hx, tilt, hz + 0.04, 0.5, 0.026, 0.024) * 0.95, "hat");
     add(sphere(hx, hy - 0.83, hz + 0.02, 0.055), "hat");
 
-    return best * (1 - 0.2 * squash);
+    return best;
   }
 
   function surface(x, y, z) {

@@ -16,7 +16,7 @@ const WORRIED = 26;
 const TIPS: [RegExp, string[]][] = [
   [/^\/$/, [
     "I keep the gate. A vault is only worth what it can sell.",
-    "The bridge stands at the live state: down lets buys across, up stops them.",
+    "The tag under the bridge is the live state of the vault.",
     "Every number here comes from a stored reading or an account on chain.",
   ]],
   [/^\/depth\/.+/, [

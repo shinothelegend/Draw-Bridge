@@ -339,8 +339,8 @@ p {
 .island {
   position: absolute;
   left: -1vw;
-  bottom: 2vh;
-  width: clamp(11rem, min(22vw, 36vh), 32rem);
+  bottom: -1vh;
+  width: clamp(11rem, min(17vw, 28vh), 28rem);
   aspect-ratio: 960 / 800;
 }
 .island img {
@@ -381,8 +381,7 @@ p {
   background-image: url("/art/pip-walk.webp");
   background-size: 600% 200%;
   background-repeat: no-repeat;
-  transform-origin: 50% 93%;
-  will-change: left, top, transform;
+  will-change: transform;
 }
 
 /* Custom cursor: a dot that tracks exactly and a glass ring that follows on a spring. */
