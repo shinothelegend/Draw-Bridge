@@ -77,6 +77,16 @@ All are on devnet. The vault is [`J7c9AJWS319MN87JSwU9ZqDTUeRCR3Vfy33MhYHWN9Pm`]
 [`BoNtT5yjcFr4GQdhJj5joUQ4qNJH3ANxcjQ1En4dY24M`](https://explorer.solana.com/address/BoNtT5yjcFr4GQdhJj5joUQ4qNJH3ANxcjQ1En4dY24M?cluster=devnet).
 The web app connects any Wallet Standard wallet for deposits and redemptions.
 
+### A deposit and a redemption on devnet
+
+Made on 13 December 2026 through the live site with a Phantom test wallet.
+
+| Step | Amount | Transaction |
+|---|---|---|
+| Deposit at spot NAV | 100 test USDC | [transaction](https://explorer.solana.com/tx/2naUNGM4iGsjYLL5Bj5ArCoMSBVEuQ9SACVTRk9o8jkfJM4zcY3UuF3uumQhwBVRCraCaJHB8rDst3fApHuwGSNF?cluster=devnet) |
+| Redemption request | 20 shares | [transaction](https://explorer.solana.com/tx/58ZvpXv2AAeyiNbC1YRTdEw8ajMYtwKVg6RgtCcsZZKgG94v6Y95xZd4FYwZVn51rWUeghm173t5ZyZo7jxkjKV?cluster=devnet) |
+| Claim at Exit-NAV | 19.88 test USDC | [transaction](https://explorer.solana.com/tx/XtRraA9f676KndRSqhgnW7FenqfZukRjKiF73G57M3HHoA8HHV4oxtvG84TK9yaMgDQ2tamKrsMevx1NJpHPnvb?cluster=devnet) |
+
 ## Devnet disclosure
 
 Devnet has no real long-tail markets. Vaults trade **test tokens** in test pools. Each test token
