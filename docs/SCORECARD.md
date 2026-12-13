@@ -17,3 +17,9 @@ not done.
 1. Put the API key in `.env` and run the attestor against live data. Lifts CoinGecko and design.
 2. Deploy to devnet and bootstrap. Lifts execution and Solana.
 3. Host it, record the video, add screenshots with real readings.
+
+## Landing page, Lighthouse 13.8.0 (2026-12-13)
+
+Local production build, headless Chrome, empty data state: performance 97, accessibility 100,
+best practices 96, SEO 100. The one console error found (no favicon) has since been fixed; the
+scores were not re-run after that. Repeat against the live deployment with real readings.
