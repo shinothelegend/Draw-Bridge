@@ -25,3 +25,11 @@ Nothing here is deployed to mainnet. Unchecked items are not done.
 ## Shadow mode
 - [ ] Attestors publish mainnet snapshots that no vault acts on, for at least two weeks
 - [ ] Compare attested depth with slippage actually paid on real sales
+
+## Dependencies
+`pnpm audit --prod` on 2026-12-13 reports four advisories, all transitive through Solana
+JavaScript libraries. `toml` and `uuid` are overridden to patched versions in `pnpm-workspace.yaml`.
+
+- [ ] `bigint-buffer` (high), under `@solana/spl-token`: no patched release exists
+- [ ] `stream-json` (three moderate), under `jayson` in `@solana/web3.js`: the fix is a major
+      version; `jayson` is used here only as an RPC client
