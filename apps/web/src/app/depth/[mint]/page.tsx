@@ -29,9 +29,9 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h1 className="text-3xl">
-          {token.symbol} <span className="font-sans text-base text-bone-3">{token.name}</span>
+          {token.symbol} <span className="font-sans text-base text-ink-3">{token.name}</span>
         </h1>
-        <p className="num text-[0.8125rem] text-bone-3">
+        <p className="num text-[0.8125rem] text-ink-3">
           <Address value={token.mint} cluster="mainnet-beta" /> on mainnet
           {token.mapped && (
             <>
@@ -65,7 +65,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
           }}
         />
         {token.chain ? (
-          <p className="num mt-3 text-[0.8125rem] text-bone-3">
+          <p className="num mt-3 text-[0.8125rem] text-ink-3">
             On chain: <Address value={token.chain.address} cluster={d.cluster} />, {token.chain.signers} signatures,{" "}
             {usd(token.chain.depthE6)} acted on now
             {token.signature && (
@@ -75,7 +75,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
             )}
           </p>
         ) : (
-          <p className="mt-3 text-[0.8125rem] text-bone-3">No snapshot account on {d.cluster} for this token.</p>
+          <p className="mt-3 text-[0.8125rem] text-ink-3">No snapshot account on {d.cluster} for this token.</p>
         )}
       </Section>
 
@@ -111,7 +111,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
               </thead>
               <tbody>
                 {numbers.pools.map((p) => (
-                  <tr key={p.address} className={p.excluded ? "text-bone-3" : undefined}>
+                  <tr key={p.address} className={p.excluded ? "text-ink-3" : undefined}>
                     <td>
                       <a
                         className="num link"
@@ -139,7 +139,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
             </table>
           </div>
         ) : (
-          <p className="plate p-4 text-bone-2">Inputs are kept for 24 hours; the latest have expired.</p>
+          <p className="plate p-4 text-ink-2">Inputs are kept for 24 hours; the latest have expired.</p>
         )}
       </Section>
 
@@ -165,7 +165,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
               </tbody>
             </table>
           ) : (
-            <p className="plate p-4 text-bone-2">No holder list in the current inputs.</p>
+            <p className="plate p-4 text-ink-2">No holder list in the current inputs.</p>
           )}
         </Section>
         <Section title="Holder count, 30 days">
@@ -176,7 +176,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
               points={token.holdersChart.points.map(([t, v]) => ({ t, v }))}
             />
           ) : (
-            <p className="plate p-4 text-bone-2">No holder history for this token.</p>
+            <p className="plate p-4 text-ink-2">No holder history for this token.</p>
           )}
         </Section>
       </div>

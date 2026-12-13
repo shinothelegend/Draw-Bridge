@@ -126,5 +126,6 @@ packages/            core (TS math and engine), coingecko, sdk, runtime
 services/            attestor, keeper
 apps/web/            Next.js app
 tests/               program tests, golden vectors, local end-to-end
+scripts/art/         renders the mascot and bridge images in apps/web/public/art (node scripts/art/render.mjs)
 docs/                design, invariants, credit budget, mainnet checklist, demo script
 ```

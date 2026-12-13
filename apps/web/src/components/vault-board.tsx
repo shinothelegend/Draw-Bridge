@@ -1,5 +1,6 @@
 "use client";
 
+import { Accent } from "@/components/accent";
 import Link from "next/link";
 import { pct, price, slotsToText, units, usd } from "@/lib/format";
 import type { PolicyView, VaultView } from "@/lib/types";
@@ -32,7 +33,7 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
       <div className="min-w-0 lg:col-start-1">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-3xl">{vault.name}</h1>
-          <p className="text-[0.8125rem] text-bone-3">
+          <p className="text-[0.8125rem] text-ink-3">
             <Address value={vault.address} cluster={cluster} />, managed by <Address value={vault.authority} cluster={cluster} />
           </p>
         </div>
@@ -50,7 +51,7 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
           </p>
         )}
         {vault.pendingPolicy && (
-          <p className="plate mt-4 border-brass/60 p-3">
+          <p className="plate mt-4 border-buoy p-3">
             A looser policy is queued, live in{" "}
             <span className="num">{slotsToText(BigInt(vault.pendingPolicy.etaSlot) - BigInt(vault.slot))}</span>. Redeem before then if you disagree.
           </p>
@@ -68,14 +69,18 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
         </div>
       </div>
 
-      <aside className="mt-8 flex flex-col gap-4 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
+      <aside className="mt-8 flex flex-col gap-4 lg:sticky lg:top-4 xl:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
         <DepositPanel vault={vault} cluster={cluster} onDone={() => void refresh()} />
       </aside>
 
       <div className="min-w-0 lg:col-start-1">
-        <Section title="Positions against caps" aside="Bar: position. Brass mark: cap.">
+        <Section title={
+            <>
+              Positions against <Accent>caps</Accent>
+            </>
+          } aside="Bar: position. Dark mark: cap.">
           {vault.positions.length ? (
-            <ul className="border-t border-rule">
+            <ul className="plate px-4 [&>li:last-child]:border-b-0">
               {vault.positions.map((p, i) => (
                 <li key={p.mint} className="rise border-b border-rule py-3" style={{ "--i": i } as React.CSSProperties}>
                   <div className="flex items-baseline justify-between gap-3">
@@ -87,7 +92,7 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
                       ) : (
                         p.symbol
                       )}
-                      <span className="num ml-2 text-xs text-bone-3">
+                      <span className="num ml-2 text-xs text-ink-3">
                         {units(p.amount, p.decimals)} at {price(p.priceE12)}
                       </span>
                     </span>
@@ -102,7 +107,7 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
                       label={`${p.symbol} position ${usd(p.spotE6)} against cap ${usd(p.capE6)}`}
                     />
                   </div>
-                  <dl className="num mt-1 flex flex-wrap gap-x-5 text-xs text-bone-2">
+                  <dl className="num mt-1 flex flex-wrap gap-x-5 text-xs text-ink-2">
                     {(
                       [
                         ["Position", p.spotE6],
@@ -112,7 +117,7 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
                       ] as const
                     ).map(([label, value]) => (
                       <div key={label} className="flex gap-1.5">
-                        <dt className="text-bone-3">{label}</dt>
+                        <dt className="text-ink-3">{label}</dt>
                         <dd>{usd(value)}</dd>
                       </div>
                     ))}
@@ -121,19 +126,23 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
               ))}
             </ul>
           ) : (
-            <p className="plate p-4 text-bone-2">No tokens listed yet.</p>
+            <p className="plate p-4 text-ink-2">No tokens listed yet.</p>
           )}
         </Section>
 
-        <Section title="Limits the program enforces">
-          <dl className="grid gap-x-8 sm:grid-cols-2">
+        <Section title={
+            <>
+              Limits the program <Accent>enforces</Accent>
+            </>
+          }>
+          <dl className="plate grid gap-x-8 px-4 py-1 sm:grid-cols-2">
             {POLICY.map(([key, label, show]) => (
               <div key={key} className="flex justify-between gap-4 border-b border-rule py-2 text-[0.8125rem]">
-                <dt className="text-bone-2">{label}</dt>
+                <dt className="text-ink-2">{label}</dt>
                 <dd className="num text-right">
                   {show(vault.policy)}
                   {vault.pendingPolicy && show(vault.pendingPolicy.policy) !== show(vault.policy) && (
-                    <span className="block text-brass">queued {show(vault.pendingPolicy.policy)}</span>
+                    <span className="block text-coral-deep">queued {show(vault.pendingPolicy.policy)}</span>
                   )}
                 </dd>
               </div>

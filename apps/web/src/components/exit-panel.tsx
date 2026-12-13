@@ -47,7 +47,7 @@ export function ExitPanel({ initial, cluster }: { initial: VaultView; cluster: s
   });
 
   const queue = vault.queue;
-  if (!queue) return <p className="plate mt-6 p-4 text-bone-2">This vault has no exit queue yet.</p>;
+  if (!queue) return <p className="plate mt-6 p-4 text-ink-2">This vault has no exit queue yet.</p>;
 
   const epoch = queue.currentEpoch;
   const left = BigInt(epoch.endSlot) - BigInt(vault.slot);
@@ -124,7 +124,7 @@ export function ExitPanel({ initial, cluster }: { initial: VaultView; cluster: s
               value={text}
               onChange={(e) => setText(e.target.value.replace(/[^\d.]/g, ""))}
             />
-            <p className="num text-[0.8125rem] text-bone-2">About {usd((amount * perShare) / 1_000_000n)} at the current Exit-NAV</p>
+            <p className="num text-[0.8125rem] text-ink-2">About {usd((amount * perShare) / 1_000_000n)} at the current Exit-NAV</p>
             <button type="submit" className="btn btn-primary" disabled={blocked}>
               {!publicKey
                 ? "Connect a wallet to redeem"
@@ -140,7 +140,7 @@ export function ExitPanel({ initial, cluster }: { initial: VaultView; cluster: s
 
         <div className="plate p-4">
           <h2 className="text-lg">Your request</h2>
-          {!mine && <p className="mt-3 text-bone-2">{publicKey ? "Nothing queued." : "Connect a wallet to see your request."}</p>}
+          {!mine && <p className="mt-3 text-ink-2">{publicKey ? "Nothing queued." : "Connect a wallet to see your request."}</p>}
           {mine && publicKey && (
             <div className="mt-3 flex flex-col gap-3">
               <p className="num">
@@ -172,7 +172,7 @@ export function ExitPanel({ initial, cluster }: { initial: VaultView; cluster: s
                   Cancel request
                 </button>
               )}
-              {waiting && closed && <p className="text-bone-2">The cutoff has passed. Settlement is next.</p>}
+              {waiting && closed && <p className="text-ink-2">The cutoff has passed. Settlement is next.</p>}
             </div>
           )}
         </div>
@@ -209,7 +209,7 @@ export function ExitPanel({ initial, cluster }: { initial: VaultView; cluster: s
             </table>
           </div>
         ) : (
-          <p className="plate p-4 text-bone-2">No epoch has been settled yet.</p>
+          <p className="plate p-4 text-ink-2">No epoch has been settled yet.</p>
         )}
       </Section>
     </>

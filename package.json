@@ -16,5 +16,8 @@
     "golden": "pnpm --filter @drawbridge/core golden",
     "scan": "node scripts/secret-scan.mjs --history",
     "bootstrap": "pnpm --filter @drawbridge/attestor bootstrap"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
   }
 }

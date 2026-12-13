@@ -25,7 +25,7 @@ export function StateTag({ status }: { status: TokenStatus }) {
 
 /**
  * The staff gauge: a graduated rule, as painted on a quay wall. The bar is the position and the
- * brass mark is its cap, both on a scale ending at `max`.
+ * dark mark is its cap, both on a scale ending at `max`.
  */
 export function StaffGauge({
   value,
@@ -44,13 +44,13 @@ export function StaffGauge({
   const at = (n: number) => `${Math.min(100, Math.max(0, (n / scale) * 100))}%`;
   return (
     <div role="img" aria-label={label} className="w-full min-w-24">
-      <div className="relative h-2.5 bg-well">
-        <div className={clsx("fill absolute inset-y-0 left-0", MARKS[status].colour)} style={{ width: at(value) }} />
+      <div className="relative h-2.5 rounded-full bg-well">
+        <div className={clsx("fill absolute inset-y-0 left-0 rounded-full", MARKS[status].colour)} style={{ width: at(value) }} />
         {cap !== undefined && (
-          <div className="absolute -top-1 -bottom-1 w-0.5 bg-brass" style={{ left: at(cap) }} />
+          <div className="absolute -top-1.5 -bottom-1.5 w-1 rounded-full bg-ink ring-1 ring-white" style={{ left: at(cap) }} />
         )}
       </div>
-      <svg className="block h-1.5 w-full text-bone-3" preserveAspectRatio="none" viewBox="0 0 100 6" aria-hidden="true">
+      <svg className="block h-1.5 w-full text-ink-3" preserveAspectRatio="none" viewBox="0 0 100 6" aria-hidden="true">
         {Array.from({ length: 21 }, (_, i) => (
           <line key={i} x1={i * 5} x2={i * 5} y1="0" y2={i % 5 === 0 ? 6 : 3} stroke="currentColor" vectorEffect="non-scaling-stroke" />
         ))}
@@ -68,12 +68,12 @@ export interface Reading {
 /** Readings on one plate, split by hairlines, like a load-rating plate. */
 export function Nameplate({ readings }: { readings: Reading[] }) {
   return (
-    <dl className="plate grid grid-cols-2 gap-px overflow-hidden bg-rule md:grid-flow-col md:auto-cols-fr md:grid-cols-none">
+    <dl className="plate grid grid-cols-2 gap-px overflow-hidden md:grid-flow-col md:auto-cols-fr md:grid-cols-none">
       {readings.map((r, i) => (
-        <div key={r.label} className="rise bg-slate p-4" style={{ "--i": i } as React.CSSProperties}>
+        <div key={r.label} className="rise bg-white/50 p-4" style={{ "--i": i } as React.CSSProperties}>
           <dt className="label">{r.label}</dt>
           <dd className="num mt-1 text-xl">{r.value}</dd>
-          {r.note && <dd className="mt-0.5 text-[0.8125rem] text-bone-3">{r.note}</dd>}
+          {r.note && <dd className="mt-0.5 text-[0.8125rem] text-ink-3">{r.note}</dd>}
         </div>
       ))}
     </dl>
@@ -91,18 +91,18 @@ export function Address({ value, cluster, kind = "address" }: { value: string; c
 export function Empty({ line, children }: { line: string; children?: ReactNode }) {
   return (
     <div className="plate flex flex-col items-start gap-3 p-6">
-      <p className="text-bone-2">{line}</p>
+      <p className="text-ink-2">{line}</p>
       {children}
     </div>
   );
 }
 
-export function Section({ title, aside, children, id }: { title: string; aside?: ReactNode; children: ReactNode; id?: string }) {
+export function Section({ title, aside, children, id }: { title: ReactNode; aside?: ReactNode; children: ReactNode; id?: string }) {
   return (
     <section className="mt-12" id={id}>
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl">{title}</h2>
-        {aside && <div className="text-[0.8125rem] text-bone-3">{aside}</div>}
+        <h2 className="text-2xl">{title}</h2>
+        {aside && <div className="text-[0.8125rem] text-ink-3">{aside}</div>}
       </div>
       {children}
     </section>
@@ -113,7 +113,7 @@ export function TokenMark({ symbol, name }: { symbol: string; name?: string }) {
   return (
     <span className="flex flex-col">
       <span className="font-medium">{symbol}</span>
-      {name && <span className="max-w-40 truncate text-xs text-bone-3">{name}</span>}
+      {name && <span className="max-w-40 truncate text-xs text-ink-3">{name}</span>}
     </span>
   );
 }

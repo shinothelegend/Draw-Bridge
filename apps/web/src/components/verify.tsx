@@ -121,7 +121,7 @@ export function Verify({ oracleConfig, onchainMint, record }: Props) {
         )}
       </div>
       {error && (
-        <p role="alert" className="mt-3 text-bone-2">
+        <p role="alert" className="mt-3 text-ink-2">
           {error}
         </p>
       )}

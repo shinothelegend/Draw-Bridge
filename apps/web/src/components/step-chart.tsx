@@ -35,7 +35,7 @@ export function StepChart({ points, label, format }: { points: ChartPoint[]; lab
 
   if (points.length < 2) {
     return (
-      <p className="plate p-4 text-bone-2">
+      <p className="plate p-4 text-ink-2">
         {points[0] ? `One reading so far: ${fmt(points[0].v, format)}.` : "No readings yet."}
       </p>
     );
@@ -89,28 +89,28 @@ export function StepChart({ points, label, format }: { points: ChartPoint[]; lab
             {[min, (min + max) / 2, max].map((v) => (
               <g key={v}>
                 <line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} className="stroke-rule" />
-                <text x={PAD.left - 8} y={y(v) + 4} textAnchor="end" className="fill-bone-3">
+                <text x={PAD.left - 8} y={y(v) + 4} textAnchor="end" className="fill-ink-3">
                   {fmt(v, format)}
                 </text>
               </g>
             ))}
-            <text x={PAD.left} y={HEIGHT - 4} className="fill-bone-3">
+            <text x={PAD.left} y={HEIGHT - 4} className="fill-ink-3">
               {when(first)}
             </text>
-            <text x={width - PAD.right} y={HEIGHT - 4} textAnchor="end" className="fill-bone-3">
+            <text x={width - PAD.right} y={HEIGHT - 4} textAnchor="end" className="fill-ink-3">
               {when(last)}
             </text>
-            <path d={path} fill="none" strokeWidth="2" className="stroke-brass" />
+            <path d={path} fill="none" strokeWidth="2" className="stroke-sea" />
             {active && (
               <g>
                 <line x1={x(active.t)} x2={x(active.t)} y1={PAD.top} y2={HEIGHT - PAD.bottom} className="stroke-rule-strong" />
-                <circle cx={x(active.t)} cy={y(active.v)} r="4" className="fill-brass stroke-slate" strokeWidth="2" />
+                <circle cx={x(active.t)} cy={y(active.v)} r="4" className="fill-sea stroke-white" strokeWidth="2" />
               </g>
             )}
           </svg>
         )}
       </div>
-      <figcaption aria-live="polite" className="num mt-1 min-h-5 text-xs text-bone-2">
+      <figcaption aria-live="polite" className="num mt-1 min-h-5 text-xs text-ink-2">
         {active ? `${fmt(active.v, format)} at ${when(active.t)}` : ""}
       </figcaption>
       <details className="mt-1">

@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { Archivo, Besley, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Dancing_Script, Figtree, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Attribution } from "@/components/attribution";
+import { Cursor } from "@/components/cursor";
 import { Header } from "@/components/header";
+import { Pip } from "@/components/pip";
+import { Scene } from "@/components/scene";
 import { Providers } from "@/components/wallet";
 import { deployment } from "@/lib/server/data";
 import "./globals.css";
 
-const besley = Besley({ subsets: ["latin"], variable: "--font-besley", display: "swap" });
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
-const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+const dancing = Dancing_Script({ subsets: ["latin"], weight: ["700"], variable: "--font-dancing", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Drawbridge", template: "%s — Drawbridge" },
@@ -21,9 +25,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const d = deployment();
   const label = d.deployed ? d.cluster : `${d.cluster}, not deployed`;
   return (
-    <html lang="en" className={`${besley.variable} ${archivo.variable} ${plex.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${figtree.variable} ${jetbrains.variable} ${dancing.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <Providers endpoint={d.rpcUrl}>
+          <Scene />
           <a href="#main" className="btn sr-only focus:not-sr-only">
             Skip to content
           </a>
@@ -31,10 +36,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main" className="page flex-1 pt-8 pb-16">
             {children}
           </main>
-          <footer className="border-t border-rule">
-            <div className="page flex flex-wrap items-center justify-between gap-3 py-4">
+          <footer className="page pb-28">
+            <div className="plate flex flex-wrap items-center justify-between gap-3 px-5 py-3">
               <Attribution />
-              <p className="max-w-xl text-xs text-bone-3">
+              <p className="max-w-xl text-xs text-ink-3">
                 Devnet test tokens mirror mainnet market data. Attestors are run by the team.{" "}
                 <Link className="link" href="/methodology#limits">
                   Limits
@@ -42,6 +47,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </p>
             </div>
           </footer>
+          <Pip />
+          <Cursor />
         </Providers>
       </body>
     </html>

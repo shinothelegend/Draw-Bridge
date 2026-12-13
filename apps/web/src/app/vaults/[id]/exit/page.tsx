@@ -1,3 +1,4 @@
+import { Accent } from "@/components/accent";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,8 +20,10 @@ export default async function ExitPage({ params }: { params: Promise<{ id: strin
           {vault.name}
         </Link>
       </p>
-      <h1 className="mt-1 text-3xl">Redeem</h1>
-      <p className="mt-2 max-w-2xl text-bone-2">
+      <h1 className="mt-1 text-3xl">
+        <Accent>Redeem</Accent> shares
+      </h1>
+      <p className="mt-2 max-w-2xl text-ink-2">
         Requests fill together when the epoch ends, at what the holdings would fetch if sold, pro rata when USDC is short.
       </p>
       <ExitPanel initial={vault} cluster={cluster} />

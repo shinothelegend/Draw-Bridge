@@ -30,14 +30,14 @@ export function WalletButton() {
       <dialog
         ref={dialog}
         aria-label="Wallet"
-        className="plate m-auto w-80 p-4 text-bone backdrop:bg-night/80"
+        className="plate m-auto w-80 p-4 text-ink backdrop:bg-ink/30"
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
       >
         <h2 className="mb-3 text-lg">{publicKey ? "Wallet" : "Connect a wallet"}</h2>
         <div className="flex flex-col gap-2">
           {publicKey ? (
             <>
-              <p className="num text-xs break-all text-bone-2">{publicKey.toBase58()}</p>
+              <p className="num text-xs break-all text-ink-2">{publicKey.toBase58()}</p>
               <button type="button" className="btn" onClick={() => void disconnect().then(() => dialog.current?.close())}>
                 Disconnect
               </button>
@@ -59,7 +59,7 @@ export function WalletButton() {
               </button>
             ))
           ) : (
-            <p className="text-bone-2">No Solana wallet found in this browser.</p>
+            <p className="text-ink-2">No Solana wallet found in this browser.</p>
           )}
           <button type="button" className="btn" onClick={() => dialog.current?.close()}>
             Close

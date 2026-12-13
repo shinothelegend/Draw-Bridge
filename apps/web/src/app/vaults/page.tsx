@@ -1,3 +1,4 @@
+import { Accent } from "@/components/accent";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Empty, StaffGauge } from "@/components/ui";
@@ -11,8 +12,10 @@ export default async function VaultsPage() {
   const { vaults, cluster } = await vaultList();
   return (
     <>
-      <h1 className="text-3xl">Vaults</h1>
-      <p className="mt-2 mb-8 text-bone-2">Test USDC on {cluster}. Each limit below is checked by the program on every trade.</p>
+      <h1 className="text-3xl">
+        The <Accent>vaults</Accent>
+      </h1>
+      <p className="mt-2 mb-8 text-ink-2">Test USDC on {cluster}. Each limit below is checked by the program on every trade.</p>
       {vaults.length ? (
         <div className="scroll-x">
           <table className="table">
@@ -56,7 +59,7 @@ export default async function VaultsPage() {
         </div>
       ) : (
         <Empty line={`No vault deployed on ${cluster} yet.`}>
-          <p className="num text-[0.8125rem] text-bone-3">pnpm bootstrap</p>
+          <p className="num text-[0.8125rem] text-ink-3">pnpm bootstrap</p>
         </Empty>
       )}
     </>

@@ -93,7 +93,7 @@ export function DepositPanel({ vault, cluster, onDone }: { vault: VaultView; clu
           value={text}
           onChange={(e) => setText(e.target.value.replace(/[^\d.]/g, ""))}
         />
-        <dl className="num flex justify-between text-[0.8125rem] text-bone-2">
+        <dl className="num flex justify-between text-[0.8125rem] text-ink-2">
           <dt>Shares at spot NAV</dt>
           <dd>{units(minted, 6)}</dd>
         </dl>
@@ -113,7 +113,7 @@ export function DepositPanel({ vault, cluster, onDone }: { vault: VaultView; clu
           <button type="button" className="btn text-[0.8125rem]" onClick={() => void requestTestUsdc()}>
             Get test USDC
           </button>
-          <p aria-live="polite" className="text-[0.8125rem] text-bone-3">
+          <p aria-live="polite" className="text-[0.8125rem] text-ink-3">
             {faucet ?? (
               <>
                 Fees need devnet SOL from the{" "}
@@ -136,7 +136,7 @@ export function DepositPanel({ vault, cluster, onDone }: { vault: VaultView; clu
           Redeem shares
         </Link>
       </p>
-      <p className="mt-2 text-[0.8125rem] text-bone-3">Deposits price at spot NAV; redemptions at Exit-NAV.</p>
+      <p className="mt-2 text-[0.8125rem] text-ink-3">Deposits price at spot NAV; redemptions at Exit-NAV.</p>
     </div>
   );
 }

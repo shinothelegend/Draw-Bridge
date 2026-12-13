@@ -1,3 +1,4 @@
+import { Accent } from "@/components/accent";
 import { readJson } from "@drawbridge/runtime";
 import type { Metadata } from "next";
 import depth from "@config/depth.json";
@@ -25,8 +26,10 @@ export default function MethodologyPage() {
   const i = depth.impactBps;
   return (
     <div className="max-w-3xl">
-      <h1 className="text-3xl">Methodology</h1>
-      <p className="mt-2 text-bone-2">
+      <h1 className="text-3xl">
+        How it is <Accent>measured</Accent>
+      </h1>
+      <p className="mt-2 text-ink-2">
         Every constant on this page is read from the file the attestors use. They are assumptions, not fitted results.
       </p>
 
@@ -35,13 +38,14 @@ export default function MethodologyPage() {
 
 R  value of the other asset in the pool, never more than half of total reserves
 i  price impact tolerated: ${pct(i, 0)}`}</Formula>
-        <p className="mt-3 text-bone-2">
+        <p className="mt-3 text-ink-2">
           This is the constant-product result for how much can be sold before the price has moved by i. Reserves are used, not volume: volume can be manufactured and says nothing about what a sale would meet.
         </p>
       </Section>
 
       <Section title="Depth of a token">
         <Formula>{`exit depth = concentration factor × Σ pools ( depth × age factor × venue factor )`}</Formula>
+        <div className="scroll-x mt-4">
         <table className="table mt-4 text-[0.8125rem] [&_td]:break-words [&_td]:whitespace-normal">
           <thead>
             <tr>
@@ -79,6 +83,7 @@ i  price impact tolerated: ${pct(i, 0)}`}</Formula>
             </tr>
           </tbody>
         </table>
+        </div>
       </Section>
 
       <Section title="What the vault does with it">
@@ -87,13 +92,13 @@ value at exit = spot × H / (H + spot),   H = depth × (1 − i) / i
 Exit-NAV      = USDC + Σ value at exit
 shares minted = deposit ÷ spot NAV per share
 epoch payout  = requested shares × Exit-NAV ÷ supply, limited to USDC above the floor`}</Formula>
-        <p className="mt-3 text-bone-2">
+        <p className="mt-3 text-ink-2">
           A lower depth applies at once. A higher one ramps in, so adding liquidity for a few minutes does not raise a cap. A snapshot past the vault’s age limit counts as no depth: the vault stops buying and settling, and may only reduce.
         </p>
       </Section>
 
       <Section title="Same arithmetic in two places">
-        <p className="text-bone-2">
+        <p className="text-ink-2">
           The browser and the attestors run the TypeScript engine; the programs run Rust.
           {vectors !== null && (
             <>
@@ -105,6 +110,7 @@ epoch payout  = requested shares × Exit-NAV ÷ supply, limited to USDC above th
       </Section>
 
       <Section title="Threats" id="threats">
+        <div className="scroll-x mt-4">
         <table className="table text-[0.8125rem] [&_td]:whitespace-normal">
           <thead>
             <tr>
@@ -124,15 +130,16 @@ epoch payout  = requested shares × Exit-NAV ÷ supply, limited to USDC above th
             ].map(([attempt, answer]) => (
               <tr key={attempt}>
                 <td>{attempt}</td>
-                <td className="text-bone-2">{answer}</td>
+                <td className="text-ink-2">{answer}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       </Section>
 
       <Section title="Limits" id="limits">
-        <ul className="list-disc space-y-2 pl-5 text-bone-2">
+        <ul className="list-disc space-y-2 pl-5 text-ink-2">
           <li>Depth is an estimate. It does not guarantee that a sale fills at that price.</li>
           <li>Concentrated-liquidity pools are approximated by a flat factor, not by reading their ticks.</li>
           <li>The team runs every attestor. A dishonest operator could sign false numbers; the evidence would show it for 24 hours.</li>

@@ -15,7 +15,7 @@ export function WatchTable({ initial }: { initial: Watchlist }) {
   if (!rows.length) {
     return (
       <Empty line="No measurement yet.">
-        <p className="num text-[0.8125rem] text-bone-3">pnpm attestor:dev</p>
+        <p className="num text-[0.8125rem] text-ink-3">pnpm attestor:dev</p>
       </Empty>
     );
   }
@@ -55,7 +55,7 @@ export function WatchTable({ initial }: { initial: Watchlist }) {
             {rows.map((r, i) => (
               <tr key={r.mint} className="rise" style={{ "--i": i } as React.CSSProperties}>
                 <td>
-                  <Link href={`/depth/${r.mint}`} className="inline-flex min-h-11 items-center hover:text-brass">
+                  <Link href={`/depth/${r.mint}`} className="inline-flex min-h-11 items-center hover:text-coral-deep">
                     <TokenMark symbol={r.symbol} name={r.name} />
                   </Link>
                 </td>
@@ -67,7 +67,7 @@ export function WatchTable({ initial }: { initial: Watchlist }) {
                 <td className="num r">{pct(r.concTop10Bps)}</td>
                 <td className="num r">{pct(r.volBps)}</td>
                 <td className="num r">{r.poolsCounted}</td>
-                <td className="num r text-bone-3" suppressHydrationWarning>
+                <td className="num r text-ink-3" suppressHydrationWarning>
                   {ago(r.computedAt)}
                 </td>
               </tr>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Accent } from "@/components/accent";
 import { deriveStatus, exitValue, tokenCap } from "@drawbridge/core";
 import { useState } from "react";
 import { usd } from "@/lib/format";
@@ -34,7 +35,9 @@ export function Simulation({ vault }: { vault: VaultView }) {
 
   return (
     <div className="plate border-dashed p-4">
-      <p className="num text-xs text-brass">Simulation</p>
+      <p className="text-xl">
+        <Accent>Simulation</Accent>
+      </p>
       <label className="mt-1 flex flex-wrap items-center gap-3" htmlFor="drop">
         <span>
           If every exit depth fell by <span className="num">{drop}%</span>

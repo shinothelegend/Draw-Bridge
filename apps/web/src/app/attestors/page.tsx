@@ -1,3 +1,4 @@
+import { Accent } from "@/components/accent";
 import type { Metadata } from "next";
 import { Address, Empty, Nameplate } from "@/components/ui";
 import { attestorSet, deployment } from "@/lib/server/data";
@@ -9,8 +10,10 @@ export default async function AttestorsPage() {
   const [set, d] = [await attestorSet(), deployment()];
   return (
     <>
-      <h1 className="text-3xl">Attestors</h1>
-      <p className="mt-2 mb-8 max-w-2xl text-bone-2">
+      <h1 className="text-3xl">
+        Who <Accent>signs</Accent>
+      </h1>
+      <p className="mt-2 mb-8 max-w-2xl text-ink-2">
         The keys whose signatures the oracle accepts. In this build the team runs all of them from one data pipeline, so the quorum guards against a lost or misused key, not against the team.
       </p>
       {set.attestors.length ? (
@@ -51,7 +54,7 @@ export default async function AttestorsPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-6 max-w-2xl text-[0.8125rem] text-bone-3">
+          <p className="mt-6 max-w-2xl text-[0.8125rem] text-ink-3">
             Signing two different values for the same token and measurement is provable on chain by anyone. The stake is taken and a tenth goes to the reporter.
           </p>
         </>

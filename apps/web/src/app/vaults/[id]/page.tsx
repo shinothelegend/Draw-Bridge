@@ -1,3 +1,4 @@
+import { Accent } from "@/components/accent";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ActivityList } from "@/components/activity";
@@ -16,7 +17,13 @@ export default async function VaultPage({ params }: { params: Promise<{ id: stri
   return (
     <>
       <VaultBoard initial={vault} cluster={cluster} />
-      <Section title="Activity">
+      <Section
+        title={
+          <>
+            Recent <Accent>activity</Accent>
+          </>
+        }
+      >
         <ActivityList initial={await activity(30, vault.address)} cluster={cluster} vault={vault.address} />
       </Section>
     </>

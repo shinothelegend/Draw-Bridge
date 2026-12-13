@@ -1,8 +1,9 @@
 import { impactBps } from "@drawbridge/core";
 import Link from "next/link";
 import { ActivityList } from "@/components/activity";
+import { Accent } from "@/components/accent";
 import { Bridge } from "@/components/bridge";
-import { Section, StaffGauge } from "@/components/ui";
+import { Section, StaffGauge, StateTag } from "@/components/ui";
 import { pct, usd } from "@/lib/format";
 import { activity, deployment, vaultList, watchlist } from "@/lib/server/data";
 import type { TokenStatus } from "@/lib/types";
@@ -57,27 +58,42 @@ export default async function Home() {
   const vault = live.vault;
   return (
     <>
-      <h1 className="max-w-3xl text-4xl md:text-5xl">A vault is worth what it can sell</h1>
-      <p className="mt-4 max-w-2xl text-lg text-bone-2">
-        Solana vaults for long-tail tokens. Position limits follow the liquidity that is really there, and programs enforce them.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link className="btn btn-primary" href={vault ? `/vaults/${vault.address}` : "/vaults"}>
-          Open the vault
-        </Link>
-        <Link className="btn" href="/depth">
-          Check a number
-        </Link>
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <h1 className="text-4xl md:text-5xl">
+            A vault is worth what it can <Accent>sell</Accent>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-ink-2">
+            Solana vaults for long-tail tokens. Position limits follow the liquidity that is really there, and programs enforce them.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link className="btn btn-primary" href={vault ? `/vaults/${vault.address}` : "/vaults"}>
+              Open the vault
+            </Link>
+            <Link className="btn" href="/depth">
+              Check a number
+            </Link>
+          </div>
+        </div>
+
+        <figure data-mood={live.status === "Raised" || live.status === "Sealed" ? "worried" : undefined}>
+          <Bridge status={live.status} label={`${live.line} State: ${live.status}.`} />
+          <figcaption className="plate mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4">
+            <StateTag status={live.status} />
+            <span className="num text-[0.875rem]">{live.line}</span>
+          </figcaption>
+        </figure>
       </div>
 
-      <figure className="mt-10">
-        <Bridge status={live.status} fill={live.fill} label={`${live.line} State: ${live.status}.`} />
-        <figcaption className="num mt-3 border-t border-rule pt-3 text-base">{live.line}</figcaption>
-      </figure>
-
       {vault && (
-        <Section title="The same holdings, priced twice">
-          <div className="grid gap-4">
+        <Section
+          title={
+            <>
+              The same holdings, priced <Accent>twice</Accent>
+            </>
+          }
+        >
+          <div className="plate grid gap-4 p-5">
             {(
               [
                 ["At the last price", vault.spotNavE6],
@@ -85,7 +101,7 @@ export default async function Home() {
               ] as const
             ).map(([label, value]) => (
               <div key={label} className="grid items-center gap-x-4 sm:grid-cols-[10rem_1fr_9rem]">
-                <span className="text-bone-2">{label}</span>
+                <span className="text-ink-2">{label}</span>
                 <StaffGauge value={Number(value)} max={Number(vault.spotNavE6)} label={`${label}: ${usd(value)}`} />
                 <span className="num sm:text-right">{usd(value)}</span>
               </div>
@@ -94,21 +110,38 @@ export default async function Home() {
         </Section>
       )}
 
-      <Section title="From pool to program">
-        <ol className="grid gap-px border-y border-rule md:grid-cols-4">
+      <Section
+        title={
+          <>
+            From pool to <Accent>program</Accent>
+          </>
+        }
+      >
+        <ol className="grid gap-4 md:grid-cols-4">
           {STAGES.map(([name, line], i) => (
-            <li key={name} className="rise py-4 md:pr-6" style={{ "--i": i } as React.CSSProperties}>
+            <li key={name} className="plate rise p-5" style={{ "--i": i } as React.CSSProperties}>
               <p className="font-display text-lg">
-                <span className="num mr-2 text-[0.8125rem] text-brass">{i + 1}</span>
+                <span className="num mr-2 text-[0.8125rem] text-coral-deep">{i + 1}</span>
                 {name}
               </p>
-              <p className="mt-1 text-[0.8125rem] text-bone-2">{line}</p>
+              <p className="mt-1 text-[0.8125rem] text-ink-2">{line}</p>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section title="Latest on chain" aside={<Link className="link" href="/about">Program addresses</Link>}>
+      <Section
+        title={
+          <>
+            Latest on <Accent>chain</Accent>
+          </>
+        }
+        aside={
+          <Link className="link text-lg" href="/about">
+            Program addresses
+          </Link>
+        }
+      >
         <ActivityList initial={recent} cluster={d.cluster} />
       </Section>
     </>
