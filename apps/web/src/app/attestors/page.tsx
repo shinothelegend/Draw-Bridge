@@ -54,7 +54,7 @@ export default async function AttestorsPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-6 max-w-2xl text-sm text-ink-3">
+          <p className="plate mt-6 p-4 text-sm text-ink-3">
             Signing two different values for the same token and measurement is provable on chain by anyone. The stake is taken and a tenth goes to the reporter.
           </p>
         </>

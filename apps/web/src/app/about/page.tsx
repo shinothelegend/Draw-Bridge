@@ -30,7 +30,7 @@ export default function AboutPage() {
       <div className="grid gap-x-10 *:min-w-0 lg:grid-cols-2">
       <div>
       <Section title="The path of a number">
-        <ol>
+        <ol className="plate px-5 pt-5 pb-1">
           {FLOW.map(([name, does, where], i) => (
             <li key={name} className="rise flex gap-4" style={{ "--i": i } as React.CSSProperties}>
               <span className="flex flex-col items-center" aria-hidden="true">
@@ -51,7 +51,8 @@ export default function AboutPage() {
       </div>
       <div>
       <Section title={`Program addresses, ${d.cluster}`}>
-        {!d.deployed && <p className="plate mb-3 p-3 text-ink-2">These are the declared addresses. Nothing is deployed to {d.cluster} yet.</p>}
+        <div className="plate p-5">
+        {!d.deployed && <p className="mb-3 text-ink-2">These are the declared addresses. Nothing is deployed to {d.cluster} yet.</p>}
         <dl>
           {d.programs.map((p) => (
             <div key={p.address} className="flex justify-between gap-4 border-b border-rule py-2">
@@ -62,9 +63,11 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
+        </div>
       </Section>
 
       <Section title="Data">
+        <div className="plate p-5">
         <Attribution />
         <p className="text-sm text-ink-3">
           Powered by CoinGecko API. Raw responses are kept for at most 24 hours; snapshots keep derived values and a hash of the inputs.
@@ -76,6 +79,7 @@ export default function AboutPage() {
             </a>
           </p>
         )}
+        </div>
       </Section>
       </div>
       </div>

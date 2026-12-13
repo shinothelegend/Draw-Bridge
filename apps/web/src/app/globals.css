@@ -124,6 +124,15 @@ p {
       inset 0 0 26px rgb(255 255 255 / 0.4),
       0 22px 44px -26px rgb(15 50 100 / 0.45);
   }
+  /* A table already inside a card does not get a second one. */
+  .plate .scroll-x:has(> table) {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   /* A highlight that follows the pointer across the glass. */
   .plate:not(dialog) {
     position: relative;

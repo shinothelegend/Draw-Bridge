@@ -65,7 +65,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
           }}
         />
         {token.chain ? (
-          <p className="num mt-3 text-sm text-ink-3">
+          <p className="plate num mt-3 p-4 text-sm text-ink-3">
             On chain: <Address value={token.chain.address} cluster={d.cluster} />, {token.chain.signers} signatures,{" "}
             {usd(token.chain.depthE6)} acted on now
             {token.signature && (
@@ -75,7 +75,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
             )}
           </p>
         ) : (
-          <p className="mt-3 text-sm text-ink-3">No snapshot account on {d.cluster} for this token.</p>
+          <p className="plate mt-3 p-4 text-sm text-ink-3">No snapshot account on {d.cluster} for this token.</p>
         )}
       </Section>
 
@@ -146,6 +146,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
       <div className="grid gap-x-8 lg:grid-cols-2">
         <Section title="Largest holders">
           {holders.length ? (
+            <div className="scroll-x">
             <table className="table text-sm">
               <thead>
                 <tr>
@@ -164,6 +165,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
                 ))}
               </tbody>
             </table>
+            </div>
           ) : (
             <p className="plate p-4 text-ink-2">No holder list in the current inputs.</p>
           )}
