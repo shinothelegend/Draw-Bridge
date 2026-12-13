@@ -106,15 +106,16 @@ async function main() {
     // Mascot sheet: three rows of head turns (up, level, down) and one row of actions.
     const SIZE = 320;
     const yaws = [-36, -24, -12, 0, 12, 24, 36];
+    // Negative raises a wing away from the body; a positive angle would bury it.
     const poses = [
       ...[-13, 0, 14].flatMap((pitch) => yaws.map((yaw) => ({ yaw, pitch }))),
       { eyes: "shut" },
-      { yaw: -10, right: 122, eyes: "happy" },
-      { yaw: -10, right: 152, eyes: "happy" },
+      { yaw: -10, right: -122, eyes: "happy" },
+      { yaw: -10, right: -148, eyes: "happy" },
       { mouth: true },
-      { yaw: -30, left: 92 },
-      { brows: true, pitch: 6, left: 40, right: 40 },
-      { eyes: "happy", mouth: true, left: 110, right: 110 },
+      { yaw: -30, left: -55 },
+      { brows: true, pitch: 6, left: -35, right: -35 },
+      { eyes: "happy", mouth: true, left: -125, right: -125 },
     ];
     const cells = await renderAll(poses.map((pose) => ({ kind: "pip", pose, width: SIZE, height: SIZE, samples: 3 })));
     await sheet("pip.webp", cells, 7, SIZE);
