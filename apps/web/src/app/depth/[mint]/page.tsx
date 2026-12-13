@@ -31,7 +31,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
         <h1 className="text-3xl">
           {token.symbol} <span className="font-sans text-base text-ink-3">{token.name}</span>
         </h1>
-        <p className="num text-[0.8125rem] text-ink-3">
+        <p className="num text-sm text-ink-3">
           <Address value={token.mint} cluster="mainnet-beta" /> on mainnet
           {token.mapped && (
             <>
@@ -65,7 +65,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
           }}
         />
         {token.chain ? (
-          <p className="num mt-3 text-[0.8125rem] text-ink-3">
+          <p className="num mt-3 text-sm text-ink-3">
             On chain: <Address value={token.chain.address} cluster={d.cluster} />, {token.chain.signers} signatures,{" "}
             {usd(token.chain.depthE6)} acted on now
             {token.signature && (
@@ -75,7 +75,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
             )}
           </p>
         ) : (
-          <p className="mt-3 text-[0.8125rem] text-ink-3">No snapshot account on {d.cluster} for this token.</p>
+          <p className="mt-3 text-sm text-ink-3">No snapshot account on {d.cluster} for this token.</p>
         )}
       </Section>
 
@@ -90,7 +90,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
       <Section title="Pools behind the number" aside={inputs ? `inputs read ${ago(inputs.fetchedAt)}` : undefined}>
         {numbers && inputs ? (
           <div className="scroll-x">
-            <table className="table text-[0.8125rem]">
+            <table className="table text-sm">
               <thead>
                 <tr>
                   <th scope="col">Pool</th>
@@ -146,7 +146,7 @@ export default async function TokenPage({ params }: { params: Promise<{ mint: st
       <div className="grid gap-x-8 lg:grid-cols-2">
         <Section title="Largest holders">
           {holders.length ? (
-            <table className="table text-[0.8125rem]">
+            <table className="table text-sm">
               <thead>
                 <tr>
                   <th scope="col">Rank</th>

@@ -3,7 +3,7 @@
 @theme {
   --color-ink: #0f1e3d;
   --color-ink-2: #2f416a;
-  --color-ink-3: #3f4e75;
+  --color-ink-3: #34456e;
   --color-coral: #d9391f;
   --color-coral-deep: #9a2510;
   --color-sea: #0e6f79;
@@ -23,7 +23,8 @@
   --font-sans: var(--font-figtree), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --text-xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
   --text-base: 1rem;
   --text-lg: 1.1875rem;
   --text-xl: 1.5rem;
@@ -40,6 +41,8 @@
 }
 
 html {
+  /* Everything is sized in rem, so the whole interface grows with the screen. */
+  font-size: clamp(16px, 0.5vw + 8.8px, 20px);
   background: #e3f3ff;
   color: var(--color-ink);
   color-scheme: light;
@@ -74,7 +77,7 @@ p {
 @layer components {
   .page {
     width: 100%;
-    max-width: 76rem;
+    max-width: 92rem;
     margin-inline: auto;
     padding-inline: 1rem;
   }
@@ -291,52 +294,95 @@ p {
   }
 }
 
-/* The harbour behind the glass. */
+/* The harbour behind the glass: every shape has a clean edge. */
 .scene {
   position: fixed;
   inset: 0;
   z-index: -10;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(#a9d6ff 0%, #d4ecff 38%, #f1f8ff 62%, #fff1dc 100%);
-}
-.scene i {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
+  background: linear-gradient(#9fd2ff 0%, #c6e6ff 40%, #e6f5ff 68%, #fdf3df 100%);
 }
 .sun {
-  top: -8rem;
-  right: -6rem;
-  width: 30rem;
-  height: 30rem;
-  background: radial-gradient(circle, #ffd873 0 24%, rgb(255 216 115 / 0.45) 40%, transparent 68%);
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: clamp(6rem, 11vw, 13rem);
+  height: clamp(6rem, 11vw, 13rem);
 }
 .cloud {
-  width: 26rem;
-  height: 9rem;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), transparent);
+  position: absolute;
+  height: auto;
 }
-.glow-coral {
-  left: -9rem;
+.cloud-a {
+  top: 7rem;
+  left: 2%;
+  width: clamp(7rem, 11vw, 13rem);
+}
+.cloud-b {
+  top: 3%;
+  left: 62%;
+  width: clamp(5rem, 7vw, 9rem);
+}
+.cloud-c {
   top: 46%;
-  width: 28rem;
-  height: 28rem;
-  background: radial-gradient(closest-side, rgb(255 138 101 / 0.42), transparent);
-}
-.glow-sea {
-  right: -8rem;
-  top: 58%;
-  width: 34rem;
-  height: 34rem;
-  background: radial-gradient(closest-side, rgb(46 182 196 / 0.45), transparent);
+  right: 3%;
+  width: clamp(6rem, 9vw, 11rem);
 }
 .waves {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 200%;
-  height: 26vh;
+  height: 30vh;
+}
+.island {
+  position: absolute;
+  left: -1vw;
+  bottom: 2vh;
+  width: clamp(11rem, min(22vw, 36vh), 32rem);
+  aspect-ratio: 960 / 800;
+}
+.island img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Pivots are the crown positions printed by scripts/art/render.mjs. */
+.crown-0 {
+  transform-origin: 27.8% 21.7%;
+}
+.crown-1 {
+  transform-origin: 71.2% 32.1%;
+}
+
+/* The highlight that slides to the page you pick. */
+.nav-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 2.4em;
+  margin-top: -1.2em;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1.5px rgb(154 37 16 / 0.28),
+    0 8px 18px -10px rgb(15 50 100 / 0.55);
+  pointer-events: none;
+}
+
+/* The crossing on the drawbridge. */
+.walker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  background-image: url("/art/pip-walk.webp");
+  background-size: 600% 200%;
+  background-repeat: no-repeat;
+  transform-origin: 50% 93%;
+  will-change: left, top, transform;
 }
 
 /* Custom cursor: a dot that tracks exactly and a glass ring that follows on a spring. */
@@ -368,23 +414,15 @@ p {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 1.5px solid rgb(15 30 61 / 0.45);
-  background: rgb(255 255 255 / 0.14);
-  box-shadow:
-    inset 1px 1px 0 rgb(255 255 255 / 0.95),
-    inset 0 0 10px rgb(255 255 255 / 0.7),
-    0 6px 14px -8px rgb(15 50 100 / 0.6);
-  -webkit-backdrop-filter: saturate(200%) brightness(1.08);
-  backdrop-filter: saturate(200%) brightness(1.08);
+  border: 2px solid rgb(15 30 61 / 0.4);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7);
   transition:
     transform 300ms var(--ease-spring),
-    background-color 200ms,
     border-color 200ms;
 }
 .cursor-ring[data-state="over"] > span {
   transform: scale(1.6);
-  border-color: rgb(217 57 31 / 0.75);
-  background: rgb(255 150 120 / 0.16);
+  border-color: rgb(217 57 31 / 0.85);
 }
 .cursor-ring[data-down="true"] > span {
   transform: scale(0.75);
@@ -423,25 +461,58 @@ html.has-cursor dialog * {
     animation: fill 600ms var(--ease-out-firm) both;
     transform-origin: left;
   }
+  /* Pages and dialogs open the way a desktop window does. */
   .route {
-    animation: fade 160ms ease-out both;
+    animation: window-open 520ms cubic-bezier(0.3, 1.28, 0.5, 1) backwards;
+    transform-origin: var(--origin-x, 50%) 0;
+  }
+  dialog[open] {
+    animation: window-open 420ms cubic-bezier(0.3, 1.35, 0.5, 1) backwards;
+  }
+  dialog[open]::backdrop {
+    animation: fade 250ms ease-out both;
+  }
+  .nav-pill[data-ready="true"] {
+    transition:
+      transform 520ms var(--ease-spring),
+      width 520ms var(--ease-spring),
+      opacity 200ms;
+  }
+  /* The four steps light up in turn, the way a number travels through them. */
+  .step {
+    animation: step 8s var(--ease-out-firm) infinite;
+    animation-delay: calc(var(--i) * 1.2s + 1s);
+  }
+  .step .step-number {
+    animation: step-number 8s var(--ease-out-firm) infinite;
+    animation-delay: calc(var(--i) * 1.2s + 1s);
+  }
+  .rays {
+    animation: spin 40s linear infinite;
+  }
+  .crown {
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+  .crown-1 {
+    animation-duration: 6.2s;
+    animation-delay: -2s;
   }
   .accent path {
     stroke-dasharray: 400;
     animation: draw 900ms 250ms var(--ease-out-firm) both;
   }
   .cloud {
-    animation: drift 46s ease-in-out infinite alternate;
+    animation: drift 34s ease-in-out infinite alternate;
   }
-  .glow-coral,
-  .glow-sea {
-    animation: drift 30s ease-in-out infinite alternate-reverse;
+  .cloud-b {
+    animation-duration: 48s;
+    animation-direction: alternate-reverse;
   }
   .waves .wave-a {
-    animation: tide 24s linear infinite;
+    animation: tide 14s linear infinite;
   }
   .waves .wave-b {
-    animation: tide 36s linear infinite reverse;
+    animation: tide 22s linear infinite reverse;
   }
   .bob {
     animation: bob 5.5s ease-in-out infinite;
@@ -455,6 +526,53 @@ html.has-cursor dialog * {
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.9);
+  }
+}
+@keyframes step {
+  0%,
+  16%,
+  100% {
+    translate: 0;
+    box-shadow:
+      inset 1.5px 1.5px 0 #fff,
+      0 22px 44px -26px rgb(15 50 100 / 0.45);
+  }
+  7% {
+    translate: 0 -0.75rem;
+    box-shadow:
+      inset 0 0 0 2px rgb(217 57 31 / 0.55),
+      0 34px 48px -22px rgb(15 50 100 / 0.55);
+  }
+}
+@keyframes step-number {
+  0%,
+  16%,
+  100% {
+    scale: 1;
+  }
+  7% {
+    scale: 1.45;
+    background: var(--color-coral-deep);
+    color: #fff;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2.6deg);
+  }
+  to {
+    transform: rotate(2.6deg);
   }
 }
 @keyframes fill {

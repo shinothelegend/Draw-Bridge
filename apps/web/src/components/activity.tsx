@@ -24,7 +24,7 @@ export function ActivityList({ initial, cluster, vault }: { initial: ActivityIte
             {KINDS[a.kind] ?? a.kind}
             {a.detail && <span className="num text-ink-2"> {a.detail}</span>}
           </span>
-          <span className="num flex gap-3 text-[0.8125rem] text-ink-3">
+          <span className="num flex gap-3 text-sm text-ink-3">
             {a.signature && <Address value={a.signature} cluster={cluster} kind="tx" />}
             <span suppressHydrationWarning>{ago(a.at)}</span>
           </span>

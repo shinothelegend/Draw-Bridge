@@ -132,7 +132,7 @@ export function Pip() {
   if (state === "server") return null;
   if (state === "hidden") {
     return (
-      <button type="button" className="btn fixed right-3 bottom-3 z-40 text-[0.8125rem]" onClick={() => write("shown")}>
+      <button type="button" className="btn fixed right-3 bottom-3 z-40 text-sm" onClick={() => write("shown")}>
         Ask Pip
       </button>
     );
@@ -148,7 +148,7 @@ export function Pip() {
           onPointerEnter={() => clearTimeout(closing.current)}
           onPointerLeave={closeLater}
           onFocus={() => clearTimeout(closing.current)}
-          className="plate pop pointer-events-auto mb-10 w-60 p-4 text-[0.875rem] max-sm:w-52 max-sm:p-3 sm:mb-16"
+          className="plate pop pointer-events-auto mb-10 w-60 p-4 text-sm max-sm:w-52 max-sm:p-3 sm:mb-16"
         >
           <p aria-live="polite">{tip}</p>
           <div className="mt-2 flex gap-4">

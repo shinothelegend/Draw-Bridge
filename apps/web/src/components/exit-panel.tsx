@@ -124,7 +124,7 @@ export function ExitPanel({ initial, cluster }: { initial: VaultView; cluster: s
               value={text}
               onChange={(e) => setText(e.target.value.replace(/[^\d.]/g, ""))}
             />
-            <p className="num text-[0.8125rem] text-ink-2">About {usd((amount * perShare) / 1_000_000n)} at the current Exit-NAV</p>
+            <p className="num text-sm text-ink-2">About {usd((amount * perShare) / 1_000_000n)} at the current Exit-NAV</p>
             <button type="submit" className="btn btn-primary" disabled={blocked}>
               {!publicKey
                 ? "Connect a wallet to redeem"
@@ -181,7 +181,7 @@ export function ExitPanel({ initial, cluster }: { initial: VaultView; cluster: s
       <Section title="Settled epochs">
         {queue.past.length ? (
           <div className="scroll-x">
-            <table className="table text-[0.8125rem]">
+            <table className="table text-sm">
               <thead>
                 <tr>
                   <th scope="col">Epoch</th>

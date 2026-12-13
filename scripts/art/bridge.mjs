@@ -1,16 +1,13 @@
 /** The drawbridge diorama. angle: how far the two leaves are raised, in degrees. */
 import { box, clamp, cone, cylinder, len, rgb, smooth, sphere, spire } from "./lib.mjs";
-import { pip } from "./pip.mjs";
 
 const PIVOT_X = 1.62;
 const DECK = 0.2;
 const LEAF = 1.6;
 
-export function bridge({ angle = 0, gate = false } = {}) {
+/** front: only the railings and lamps nearest the viewer, to lay over whoever is crossing. */
+export function bridge({ angle = 0, gate = false, front = false } = {}) {
   const c = Math.cos((angle * Math.PI) / 180), s = Math.sin((angle * Math.PI) / 180);
-  const keeper = pip({ yaw: 16, right: angle === 0 ? 135 : 16 });
-  const K = { x: -2.2, y: 0.55, z: 0.45, s: 0.37 };
-
   let best = 0;
   let part = "";
   const add = (d, name) => {
@@ -26,6 +23,18 @@ export function bridge({ angle = 0, gate = false } = {}) {
     best = 1e9;
     const ax = Math.abs(x);
     const az = Math.abs(z);
+    if (front) {
+      const fdx = PIVOT_X - ax, fdy = y - DECK;
+      lx = fdx * c + fdy * s;
+      ly = -fdx * s + fdy * c;
+      if (z > 0 && ax < PIVOT_X + 0.5) {
+        for (const px of [0.16, 0.6, 1.04, 1.5]) add(cone(lx, ly, z, px, 0.05, 0.54, px, 0.33, 0.54, 0.028), "iron");
+        add(cone(lx, ly, z, 0.16, 0.34, 0.54, 1.5, 0.34, 0.54, 0.032), "rail");
+      }
+      add(cone(ax, y, z, 1.95, 0.2, 0.68, 1.95, 0.72, 0.68, 0.024), "iron");
+      add(sphere(ax - 1.95, y - 0.8, z - 0.68, 0.082), "lamp");
+      return best;
+    }
 
     // Water: a rounded slab, rippled on top.
     const ripple = 0.018 * Math.sin(x * 5.2 + z * 3.1) * Math.sin(z * 6.4 - x * 1.7);
@@ -73,12 +82,6 @@ export function bridge({ angle = 0, gate = false } = {}) {
     add(cone(x, y, z, -0.55, -0.52, 1.05, -0.55, -0.32, 1.05, 0.02), "iron");
     add(sphere(x - 0.75, y + 0.63, z + 0.9, 0.11), "buoy2");
 
-    // Pip keeps watch on the left bank.
-    const kb = sphere(x - K.x, y - K.y, z - K.z, K.s * 1.35);
-    if (kb < best) {
-      const d = kb > 0.05 ? kb : keeper.map((x - K.x) / K.s, (y - K.y) / K.s, (z - K.z) / K.s) * K.s;
-      add(d, "pip");
-    }
     return best;
   }
 
@@ -87,8 +90,6 @@ export function bridge({ angle = 0, gate = false } = {}) {
   function surface(x, y, z) {
     map(x, y, z);
     switch (part) {
-      case "pip":
-        return keeper.surface((x - K.x) / K.s, (y - K.y) / K.s, (z - K.z) / K.s);
       case "water": {
         const crest = smooth(0.82, 0.98, Math.sin(x * 2.3 + Math.sin(z * 2.6) * 1.4) * Math.cos(z * 4.2 + x * 0.6));
         const deep = rgb("#1E8FAE"), foam = rgb("#BDEBF2");

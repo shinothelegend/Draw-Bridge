@@ -133,7 +133,7 @@ export function Verify({ oracleConfig, onchainMint, record }: Props) {
               : "Nothing on chain yet: compared with the server’s record."}
           </p>
           <div className="scroll-x mt-2">
-            <table className="table text-[0.8125rem]">
+            <table className="table text-sm">
               <thead>
                 <tr>
                   <th scope="col">Check</th>

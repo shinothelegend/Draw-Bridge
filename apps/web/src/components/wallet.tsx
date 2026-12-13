@@ -24,7 +24,7 @@ export function WalletButton() {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button type="button" className="btn text-[0.8125rem]" onClick={() => dialog.current?.showModal()}>
+      <button type="button" className="btn btn-primary text-sm" onClick={() => dialog.current?.showModal()}>
         {publicKey ? <span className="num">{short(publicKey.toBase58())}</span> : connecting ? "Connecting" : "Connect wallet"}
       </button>
       <dialog

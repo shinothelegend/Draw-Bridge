@@ -93,7 +93,7 @@ export function DepositPanel({ vault, cluster, onDone }: { vault: VaultView; clu
           value={text}
           onChange={(e) => setText(e.target.value.replace(/[^\d.]/g, ""))}
         />
-        <dl className="num flex justify-between text-[0.8125rem] text-ink-2">
+        <dl className="num flex justify-between text-sm text-ink-2">
           <dt>Shares at spot NAV</dt>
           <dd>{units(minted, 6)}</dd>
         </dl>
@@ -105,15 +105,15 @@ export function DepositPanel({ vault, cluster, onDone }: { vault: VaultView; clu
           {!publicKey ? "Connect a wallet to deposit" : tooMuch ? "Balance is too low" : "Deposit"}
         </button>
       </form>
-      {blocked && <p className="mt-2 text-[0.8125rem] text-capped">{blocked}</p>}
+      {blocked && <p className="mt-2 text-sm text-capped">{blocked}</p>}
       <SendStatus state={state} done="Deposited" cluster={cluster} />
 
       {publicKey && (
         <div className="mt-2 flex flex-col gap-1 border-t border-rule pt-3">
-          <button type="button" className="btn text-[0.8125rem]" onClick={() => void requestTestUsdc()}>
+          <button type="button" className="btn text-sm" onClick={() => void requestTestUsdc()}>
             Get test USDC
           </button>
-          <p aria-live="polite" className="text-[0.8125rem] text-ink-3">
+          <p aria-live="polite" className="text-sm text-ink-3">
             {faucet ?? (
               <>
                 Fees need devnet SOL from the{" "}
@@ -127,7 +127,7 @@ export function DepositPanel({ vault, cluster, onDone }: { vault: VaultView; clu
       )}
 
       {shares.balance !== null && shares.balance > 0n && supply > 0n && (
-        <p className="num mt-3 border-t border-rule pt-3 text-[0.8125rem]">
+        <p className="num mt-3 border-t border-rule pt-3 text-sm">
           You hold {units(shares.balance, 6)} shares, {usd((shares.balance * BigInt(vault.spotNavE6)) / supply)} at spot.
         </p>
       )}
@@ -136,7 +136,7 @@ export function DepositPanel({ vault, cluster, onDone }: { vault: VaultView; clu
           Redeem shares
         </Link>
       </p>
-      <p className="mt-2 text-[0.8125rem] text-ink-3">Deposits price at spot NAV; redemptions at Exit-NAV.</p>
+      <p className="mt-2 text-sm text-ink-3">Deposits price at spot NAV; redemptions at Exit-NAV.</p>
     </div>
   );
 }

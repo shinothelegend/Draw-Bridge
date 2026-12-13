@@ -15,7 +15,7 @@ export function WatchTable({ initial }: { initial: Watchlist }) {
   if (!rows.length) {
     return (
       <Empty line="No measurement yet.">
-        <p className="num text-[0.8125rem] text-ink-3">pnpm attestor:dev</p>
+        <p className="num text-sm text-ink-3">pnpm attestor:dev</p>
       </Empty>
     );
   }

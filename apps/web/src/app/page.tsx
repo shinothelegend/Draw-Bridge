@@ -58,12 +58,12 @@ export default async function Home() {
   const vault = live.vault;
   return (
     <>
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid items-center gap-8 lg:min-h-[calc(100svh-11.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:content-start lg:pt-6">
         <div>
-          <h1 className="text-4xl md:text-5xl">
+          <h1 className="text-4xl md:text-5xl xl:text-[5rem]">
             A vault is worth what it can <Accent>sell</Accent>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-ink-2">
+          <p className="mt-5 max-w-xl text-lg text-ink-2 xl:text-xl">
             Solana vaults for long-tail tokens. Position limits follow the liquidity that is really there, and programs enforce them.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -80,7 +80,7 @@ export default async function Home() {
           <Bridge status={live.status} label={`${live.line} State: ${live.status}.`} />
           <figcaption className="plate mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4">
             <StateTag status={live.status} />
-            <span className="num text-[0.875rem]">{live.line}</span>
+            <span className="text-base font-semibold">{live.line}</span>
           </figcaption>
         </figure>
       </div>
@@ -119,12 +119,14 @@ export default async function Home() {
       >
         <ol className="grid gap-4 md:grid-cols-4">
           {STAGES.map(([name, line], i) => (
-            <li key={name} className="plate rise p-5" style={{ "--i": i } as React.CSSProperties}>
-              <p className="font-display text-lg">
-                <span className="num mr-2 text-[0.8125rem] text-coral-deep">{i + 1}</span>
+            <li key={name} className="plate step p-6" style={{ "--i": i } as React.CSSProperties}>
+              <p className="font-display text-xl font-bold">
+                <span className="step-number num mr-2 inline-grid size-7 place-items-center rounded-full bg-white align-middle text-sm text-coral-deep">
+                  {i + 1}
+                </span>
                 {name}
               </p>
-              <p className="mt-1 text-[0.8125rem] text-ink-2">{line}</p>
+              <p className="mt-2 text-base text-ink-2">{line}</p>
             </li>
           ))}
         </ol>

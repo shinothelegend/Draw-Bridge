@@ -1,3 +1,4 @@
+import { Pop } from "./pop";
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
 import { explorer, short } from "@/lib/format";
@@ -14,7 +15,7 @@ const MARKS: Record<TokenStatus, { colour: string; text: string; path: string }>
 export function StateTag({ status }: { status: TokenStatus }) {
   const m = MARKS[status];
   return (
-    <span className={clsx("inline-flex items-center gap-1.5 text-[0.8125rem] font-medium", m.text)}>
+    <span className={clsx("inline-flex items-center gap-1.5 text-sm font-medium", m.text)}>
       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d={m.path} />
       </svg>
@@ -73,7 +74,7 @@ export function Nameplate({ readings }: { readings: Reading[] }) {
         <div key={r.label} className="rise bg-white/50 p-4" style={{ "--i": i } as React.CSSProperties}>
           <dt className="label">{r.label}</dt>
           <dd className="num mt-1 text-xl">{r.value}</dd>
-          {r.note && <dd className="mt-0.5 text-[0.8125rem] text-ink-3">{r.note}</dd>}
+          {r.note && <dd className="mt-0.5 text-sm text-ink-3">{r.note}</dd>}
         </div>
       ))}
     </dl>
@@ -82,7 +83,7 @@ export function Nameplate({ readings }: { readings: Reading[] }) {
 
 export function Address({ value, cluster, kind = "address" }: { value: string; cluster: string; kind?: "address" | "tx" }) {
   return (
-    <a className="num link text-[0.8125rem]" href={explorer(kind, value, cluster)} target="_blank" rel="noreferrer" title={value}>
+    <a className="num link text-sm" href={explorer(kind, value, cluster)} target="_blank" rel="noreferrer" title={value}>
       {short(value)}
     </a>
   );
@@ -99,13 +100,13 @@ export function Empty({ line, children }: { line: string; children?: ReactNode }
 
 export function Section({ title, aside, children, id }: { title: ReactNode; aside?: ReactNode; children: ReactNode; id?: string }) {
   return (
-    <section className="mt-12" id={id}>
+    <Pop className="mt-12" id={id}>
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-2xl">{title}</h2>
-        {aside && <div className="text-[0.8125rem] text-ink-3">{aside}</div>}
+        {aside && <div className="text-sm text-ink-3">{aside}</div>}
       </div>
       {children}
-    </section>
+    </Pop>
   );
 }
 

@@ -33,7 +33,7 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
       <div className="min-w-0 lg:col-start-1">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-3xl">{vault.name}</h1>
-          <p className="text-[0.8125rem] text-ink-3">
+          <p className="text-sm text-ink-3">
             <Address value={vault.address} cluster={cluster} />, managed by <Address value={vault.authority} cluster={cluster} />
           </p>
         </div>
@@ -137,7 +137,7 @@ export function VaultBoard({ initial, cluster }: { initial: VaultView; cluster: 
           }>
           <dl className="plate grid gap-x-8 px-4 py-1 sm:grid-cols-2">
             {POLICY.map(([key, label, show]) => (
-              <div key={key} className="flex justify-between gap-4 border-b border-rule py-2 text-[0.8125rem]">
+              <div key={key} className="flex justify-between gap-4 border-b border-rule py-2 text-sm">
                 <dt className="text-ink-2">{label}</dt>
                 <dd className="num text-right">
                   {show(vault.policy)}

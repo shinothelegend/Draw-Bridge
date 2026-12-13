@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Methodology" };
 export const dynamic = "force-dynamic";
 
 const Formula = ({ children }: { children: string }) => (
-  <pre className="plate num scroll-x p-4 text-[0.8125rem] leading-relaxed">{children}</pre>
+  <pre className="plate num scroll-x p-4 text-sm leading-relaxed">{children}</pre>
 );
 
 function vectorCount(): number | null {
@@ -46,7 +46,7 @@ i  price impact tolerated: ${pct(i, 0)}`}</Formula>
       <Section title="Depth of a token">
         <Formula>{`exit depth = concentration factor × Σ pools ( depth × age factor × venue factor )`}</Formula>
         <div className="scroll-x mt-4">
-        <table className="table mt-4 text-[0.8125rem] [&_td]:break-words [&_td]:whitespace-normal">
+        <table className="table mt-4 text-sm [&_td]:break-words [&_td]:whitespace-normal">
           <thead>
             <tr>
               <th scope="col">Constant</th>
@@ -111,7 +111,7 @@ epoch payout  = requested shares × Exit-NAV ÷ supply, limited to USDC above th
 
       <Section title="Threats" id="threats">
         <div className="scroll-x mt-4">
-        <table className="table text-[0.8125rem] [&_td]:whitespace-normal">
+        <table className="table text-sm [&_td]:whitespace-normal">
           <thead>
             <tr>
               <th scope="col">Attempt</th>

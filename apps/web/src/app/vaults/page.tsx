@@ -59,7 +59,7 @@ export default async function VaultsPage() {
         </div>
       ) : (
         <Empty line={`No vault deployed on ${cluster} yet.`}>
-          <p className="num text-[0.8125rem] text-ink-3">pnpm bootstrap</p>
+          <p className="num text-sm text-ink-3">pnpm bootstrap</p>
         </Empty>
       )}
     </>

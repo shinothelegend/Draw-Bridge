@@ -73,6 +73,34 @@ Both are rendered by `scripts/art/` (a signed-distance ray marcher written for t
 - The bridge is a toy-like diorama. Its leaves stand at the angle of the live state (open, capped,
   raised, sealed) and lower or raise through eight rendered angles.
 
+## Third pass (2026-12-13)
+
+The owner asked for these on top of the second pass, keeping the rest as it was:
+
+- **A sharp scene.** Sun, clouds and sea have clean edges; no soft blobs. A palm island sits lower left
+  and every page leaves shore below its footer.
+- **The crossing.** Three Pips walk the bridge in an endless line. While it is up they climb the leaf and
+  leap the gap, so the bridge keeps showing the true state.
+- **Scale.** Root size grows with the window (16 to 20px), nothing is under 13px, and the landing hero
+  fills the first screen.
+- **Motion.** A highlight slides from the current page button to the chosen one; pages and dialogs open
+  like desktop windows; sections pop in on scroll; the four steps light up in turn. All still under
+  reduced motion.
+
+## Third pass (2026-12-13)
+
+The owner asked for these on top of the second pass, keeping the rest as it was:
+
+- **A sharp scene.** Sun, clouds and sea have clean edges; no soft blobs. A palm island sits lower left
+  and every page leaves shore below its footer.
+- **The crossing.** Three Pips walk the bridge in an endless line. While it is up they climb the leaf and
+  leap the gap, so the bridge keeps showing the true state.
+- **Scale.** Root size grows with the window (16 to 20px), nothing is under 13px, and the landing hero
+  fills the first screen.
+- **Motion.** A highlight slides from the current page button to the chosen one; pages and dialogs open
+  like desktop windows; sections pop in on scroll; the four steps light up in turn. All still under
+  reduced motion.
+
 ## Motion
 
 | What | How | Reduced motion |

@@ -10,7 +10,7 @@ export function Attribution() {
       {SOURCES.map((s) => (
         <a
           key={s.href}
-          className="inline-flex min-h-11 items-center gap-2 text-[0.8125rem] text-ink-2 hover:text-ink"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-ink-2 hover:text-ink"
           href={s.href}
           target="_blank"
           rel="noreferrer"

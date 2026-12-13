@@ -37,7 +37,7 @@ export default function AboutPage() {
               </span>
               <span className="pb-4">
                 <span className="num block">{name}</span>
-                <span className="block text-[0.8125rem] text-ink-2">
+                <span className="block text-sm text-ink-2">
                   {does} ({where})
                 </span>
               </span>
@@ -62,7 +62,7 @@ export default function AboutPage() {
 
       <Section title="Data">
         <Attribution />
-        <p className="text-[0.8125rem] text-ink-3">
+        <p className="text-sm text-ink-3">
           Powered by CoinGecko API. Raw responses are kept for at most 24 hours; snapshots keep derived values and a hash of the inputs.
         </p>
         {repo && (

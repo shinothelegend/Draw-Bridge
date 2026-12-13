@@ -14,10 +14,27 @@ const PIVOT = 0.22; // neck height the head turns about
 
 /**
  * pose: { yaw, pitch (degrees), eyes: "open"|"shut"|"happy", brows: boolean, mouth: boolean,
- *         left: degrees, right: degrees (wing raise from hanging) }
+ *         left: degrees, right: degrees (wing raise from hanging),
+ *         turn: degrees the whole bird faces, gait: walk-cycle phase in radians,
+ *         tuck: 0..1 feet drawn up in a jump, squash: 0..1 crouch }
  */
 export function pip(pose = {}) {
-  const { yaw = 0, pitch = 0, eyes = "open", brows = false, mouth = false, left = 14, right = 14 } = pose;
+  const { yaw = 0, pitch = 0, eyes = "open", brows = false, mouth = false, turn = 0, gait = null, tuck = 0, squash = 0 } = pose;
+  // A walking bird swings its wings in turn.
+  const swing = gait === null ? 0 : Math.sin(gait);
+  const { left = 14 + 26 * Math.max(0, swing), right = 14 + 26 * Math.max(0, -swing) } = pose;
+  const ct = Math.cos((turn * Math.PI) / 180), st = Math.sin((turn * Math.PI) / 180);
+  // Waddle: the body rocks over the standing foot and rises as the legs pass.
+  const roll = 0.11 * swing;
+  const cr = Math.cos(roll), sr = Math.sin(roll);
+  const bob = gait === null ? 0 : 0.05 * Math.abs(Math.cos(gait));
+  // Each foot: how far forward and how high.
+  const step = [-1, 1].map((s) => {
+    if (tuck) return { fwd: -0.22 * tuck, lift: 0.15 * tuck };
+    if (gait === null) return { fwd: 0, lift: 0 };
+    const phase = gait + (s > 0 ? Math.PI : 0);
+    return { fwd: 0.2 * Math.sin(phase), lift: 0.11 * Math.max(0, Math.cos(phase)) };
+  });
   const cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const cp = Math.cos((pitch * Math.PI) / 180), sp = Math.sin((pitch * Math.PI) / 180);
   // The body follows the head a little.
@@ -37,8 +54,15 @@ export function pip(pose = {}) {
   // Head-local coordinates of the last point evaluated.
   let hx = 0, hy = 0, hz = 0, bx = 0, bz = 0;
 
-  function map(x, y, z) {
+  function map(wx0, wy0, wz0) {
     best = 1e9;
+    // World to the bird: face the chosen way, crouch, then rock the body (the feet stay put).
+    const fx = wx0 * ct - wz0 * st;
+    const fz = wx0 * st + wz0 * ct;
+    const fy = (wy0 + 0.92) / (1 - 0.2 * squash) - 0.92;
+    const x = fx * cr - (fy + 0.92) * sr;
+    const y = fx * sr + (fy + 0.92) * cr - 0.92 - bob;
+    const z = fz;
     bx = x * cby - z * sby;
     bz = x * sby + z * cby;
     const qx = x * cy - z * sy;
@@ -63,10 +87,12 @@ export function pip(pose = {}) {
       add(ellipsoid(lx - 0.04, ly + 0.27, bz - 0.02, 0.12, 0.38, 0.23), "wing");
     }
 
-    for (const s of [-1, 1]) {
-      add(cone(x, y, z, s * 0.2, -0.78, 0.05, s * 0.24, -0.89, 0.12, 0.07), "foot");
-      let foot = ellipsoid(x - s * 0.25, y + 0.9, z - 0.18, 0.15, 0.055, 0.2);
-      for (const t of [-1, 0, 1]) foot = smin(foot, sphere(x - s * 0.25 - t * 0.1, y + 0.905, z - 0.36 + Math.abs(t) * 0.04, 0.06), 0.05);
+    for (const [i, s] of [-1, 1].entries()) {
+      const { fwd, lift } = step[i];
+      const py = fy - lift, pz = fz - fwd;
+      add(cone(fx, fy, fz, s * 0.2, -0.78, 0.05, s * 0.24, -0.89 + lift, 0.12 + fwd, 0.07), "foot");
+      let foot = ellipsoid(fx - s * 0.25, py + 0.9, pz - 0.18, 0.15, 0.055, 0.2);
+      for (const t of [-1, 0, 1]) foot = smin(foot, sphere(fx - s * 0.25 - t * 0.1, py + 0.905, pz - 0.36 + Math.abs(t) * 0.04, 0.06), 0.05);
       add(foot, "foot");
     }
     add(cone(bx, y, bz, 0, -0.55, -0.4, 0, -0.66, -0.72, 0.16, 0.02), "wing");
@@ -104,7 +130,7 @@ export function pip(pose = {}) {
     add(cylinder(hx, tilt, hz + 0.04, 0.5, 0.026, 0.024) * 0.95, "hat");
     add(sphere(hx, hy - 0.83, hz + 0.02, 0.055), "hat");
 
-    return best;
+    return best * (1 - 0.2 * squash);
   }
 
   function surface(x, y, z) {
